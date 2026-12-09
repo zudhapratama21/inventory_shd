@@ -15,7 +15,7 @@
 
         body {
             font-family: "DejaVu Sans", sans-serif;
-            font-size: 10px;
+            font-size: 11px;
             color: #000;
         }
 
@@ -72,7 +72,7 @@
         }
 
         .mt-10 {
-            margin-top: 10px;
+            margin-top: 11px;
         }
 
         .mt-8 {
@@ -158,7 +158,7 @@
 
         <!-- TABEL BARANG -->
         <table class="border mt-10">
-            <thead style="font-size: 10px">
+            <thead style="font-size: 11px">
                 <tr class="text-center text-bold">
                     <th width="6%" >Kuantum</th>
                     <th width="8%">Kode Item</th>
@@ -170,7 +170,7 @@
                     <th width="13%">Jumlah</th>
                 </tr>
             </thead>
-            <tbody style="font-size: 10px">
+            <tbody style="font-size: 11px">
                 <?php
                 $no = 0;  
                 ?>
@@ -385,10 +385,10 @@
         </table>
         <table class="no-border">
             <tr>
-                <td width="50%" style="font-size:10px">
+                <td width="50%" style="font-size:11px">
                     PO Customer : {{ $fakturpenjualan->no_sp_customer }}
                 </td>
-                <td width="50%" style="font-size:10px">Tanggal PO Customer. :
+                <td width="50%" style="font-size:11px">Tanggal PO Customer. :
                     {{ $fakturpenjualan->tanggal_sp_customer }}
                 </td>
             </tr>
@@ -402,7 +402,7 @@
                 <td width="33%">Hormat Kami,</td>
             </tr>
             <tr>
-                <td height="50px"></td>
+                <td height="55px"></td>
                 <td>
                     {{-- <img src="{{ public_path('ttd/ttdpjt.png') }}" alt="" height="50px"> --}}
                 </td>
