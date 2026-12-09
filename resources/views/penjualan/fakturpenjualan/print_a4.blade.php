@@ -402,7 +402,7 @@
                 <td width="33%">Hormat Kami,</td>
             </tr>
             <tr>
-                <td height="55px"></td>
+                <td height="65px"></td>
                 <td>
                     {{-- <img src="{{ public_path('ttd/ttdpjt.png') }}" alt="" height="50px"> --}}
                 </td>
