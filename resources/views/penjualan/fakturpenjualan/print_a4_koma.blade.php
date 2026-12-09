@@ -21,7 +21,7 @@
 
         html,
         body {
-            margin: 0px;
+            margin: 2px;
             padding: 0;
         }
 
@@ -104,10 +104,9 @@
 
         }
 
-        /* .page-frame {
-            border: 1px solid #000;
-            padding: 2px;
-        } */
+        .page-frame {
+            border: 1px solid #000;            
+        }
     </style>
 </head>
 
@@ -402,7 +401,7 @@
             </tr>
         </table>
 
-        <table class="no-border text-center" style="margin-top:30px">
+        <table class="no-border text-center">
             <tr>
                 <td>Penerima</td>
                 <td>Penanggung Jawab Teknis</td>
@@ -425,7 +424,7 @@
             </tr>
         </table>
 
-        <div style="border: 0.5px solid black;width: 100%;line-height:90%;margin-bottom:12.2px">
+        <div style="border-top: 0.5px solid black;width: 100%;line-height:90%">
             <p style="font-size:90%;text-align:center"><b> Pembayaran dapat ditransfer ke Rek : <b>{{ $bank->nama }}
                         No. {{ $bank->nomor }}
                     </b> a/n PT Syahid Husada Dewata </b></p>
