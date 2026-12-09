@@ -164,8 +164,8 @@
                     <th width="8%">Kode Item</th>
                     <th width="34%">Nama Barang</th>
                     <th width="12%">EXP</th>
-                    <th width="12%">SN / LOT</th>
-                    <th width="10%">Harga</th>
+                    <th width="10%">SN / LOT</th>
+                    <th width="12%">Harga</th>
                     <th width="5%">Disc</th>
                     <th width="13%">Jumlah</th>
                 </tr>
