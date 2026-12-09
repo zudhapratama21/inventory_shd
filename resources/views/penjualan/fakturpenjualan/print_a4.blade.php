@@ -162,11 +162,11 @@
                 <tr class="text-center text-bold">
                     <th width="6%" >Kuantum</th>
                     <th width="8%">Kode Item</th>
-                    <th width="31%">Nama Barang</th>
+                    <th width="30%">Nama Barang</th>
                     <th width="12%">EXP</th>
                     <th width="10%">SN / LOT</th>
                     <th width="12%">Harga</th>
-                    <th width="8%">Disc</th>
+                    <th width="9%">Disc</th>
                     <th width="13%">Jumlah</th>
                 </tr>
             </thead>
