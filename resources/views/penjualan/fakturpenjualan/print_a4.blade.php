@@ -269,7 +269,7 @@
 
 
                 <!-- baris kosong tapi tetap ada BORDER -->
-                @for ($i = 1; $i < 18 - $no; $i++)
+                @for ($i = 1; $i < 16 - $no; $i++)
                     <tr>
                         <td class="text-center item-group">
                             &nbsp;
