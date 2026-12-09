@@ -419,7 +419,8 @@
 
             <tr class="bold">
                 <td>(_______________________)</td>
-                <td>( Febrian Nurrohman )</td>
+                <td> <b><u>( Febrian Nurrohman )</u></b> <br>
+                    SIP. NR51712601020533</td>
                 <td> <u>M. Taufik Krisdianto</u><br><span class="small">Direktur</span></td>
             </tr>
         </table>

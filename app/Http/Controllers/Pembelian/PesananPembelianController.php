@@ -86,7 +86,7 @@ class PesananPembelianController extends Controller
     }
 
     public function create()
-    {
+    {        
         $title = "Pesanan Pembelian";
         $pesananpembelian = new PesananPembelian;
         $suppliers = Supplier::get();
@@ -386,7 +386,10 @@ class PesananPembelianController extends Controller
     public function hitunggrandtotal(Request $request)
     {
         $subtotal = TempPo::where('user_id', '=', Auth::user()->id)->sum('total');
-        $diskon = TempPo::where('user_id', '=', Auth::user()->id)->sum('total_diskon');        
+        
+        $diskon = 0;
+
+        $temp = TempPo::where('user_id', '=', Auth::user()->id)->get();        
 
         $namaSessionBiaya = 'PO_BIAYA_' . Auth::user()->id;
         $biaya = session()->get($namaSessionBiaya, []);
@@ -824,12 +827,12 @@ class PesananPembelianController extends Controller
 
     public function hitungGrandTotalDetail(Request $request)
     {
-        $data =  PesananPembelian::where('id', $request->id)->first();
+        $data =  PesananPembelian::where('id', $request->id)->first();        
         return response()->json([
             'status' => 'success',
             'data' => [
                 'subtotal' => $data->subtotal,
-                'total_diskon' => $data->total_diskon_detail,
+                'total_diskon' => 0,
                 'ppn' => $data->ppn,
                 'total' => $data->total,
                 'grandtotal' => $data->grandtotal,

@@ -21,7 +21,7 @@
 
         html,
         body {
-            margin: 0.1px;
+            margin: 5px;
             padding: 0;
         }
 
@@ -85,7 +85,7 @@
 
         .no-border td {
             border: none;
-            padding: 2px;
+            padding: 1px;
         }
 
         .signature {
@@ -103,15 +103,14 @@
 
         }
 
-        /* .page-frame {
+        .page-frame {
             border: 1px solid #000;
-            padding: 2px;
-        } */
+            padding: 0px;
+        }
     </style>
 </head>
 
 <body>
-
     <div class="page-frame">
         <!-- HEADER -->
         <div class="title">FAKTUR PENJUALAN</div>
@@ -161,7 +160,7 @@
         <table class="border mt-10">
             <thead style="font-size: 10px">
                 <tr class="text-center text-bold">
-                    <th width="6%">Kuantum</th>
+                    <th width="6%" >Kuantum</th>
                     <th width="8%">Kode Item</th>
                     <th width="34%">Nama Barang</th>
                     <th width="12%">EXP</th>
@@ -173,7 +172,7 @@
             </thead>
             <tbody style="font-size: 10px">
                 <?php
-                $no = 0;
+                $no = 0;  
                 ?>
 
                 @foreach ($fakturpenjualandetails as $item)
@@ -187,14 +186,16 @@
                     @if ($item->pengirimanbarang_id != null)
                         @foreach ($item->pengirimanbarangdetail->stokexpdetail as $exp)
                             {{ $no++ }}
-                            <tr>
+                            @if ($item->products->no_ijinedar)
+                                {{ $no++ }}
+                            @endif
+                            <tr style="font-size: 12px;">
                                 <td class="text-center item-group">{{ $exp->qty * -1 }} {{ $item->satuan }}</td>
                                 <td class="item-group text-center">{{ $item->products->kode_item }}</td>
-                                <td class="item-group">
+                                <td class="item-group" style="font-size: 12px;">
                                     {{ $merks }} {{ $item->products->nama }}
-                                    @if ($item->products->no_ijinedar)
-                                        {{ $no++ }}
-                                        <br>{{ $item->products->no_ijinedar }}
+                                    @if ($item->products->no_ijinedar)                                        
+                                        <br>{{ $item->products->no_ijinedar }}`
                                     @endif
                                 </td>
                                 <td class="text-center item-group">
@@ -230,13 +231,15 @@
                         @endforeach
                     @else
                         {{ $no++ }}
-                        <tr>
+                        @if ($item->products->no_ijinedar)
+                            {{ $no++ }}
+                        @endif
+                        <tr style="font-size: 12px;">
                             <td class="text-center item-group">{{ $item->qty }} {{ $item->satuan }}</td>
                             <td class="text-center item-group">{{ $item->products->kode_item }}</td>
                             <td class="item-group">
                                 {{ $merks }} {{ $item->products->nama }}
                                 @if ($item->products->no_ijinedar)
-                                    {{ $no++ }}
                                     <br>{{ $item->products->no_ijinedar }}
                                 @endif
                             </td>
@@ -266,7 +269,7 @@
 
 
                 <!-- baris kosong tapi tetap ada BORDER -->
-                @for ($i = 1; $i < 23 - $no; $i++)
+                @for ($i = 1; $i < 21 - $no; $i++)
                     <tr>
                         <td class="text-center item-group">
                             &nbsp;
@@ -275,7 +278,7 @@
                         <td class="item-group">&nbsp;</td>
                         <td class="text-center item-group">&nbsp; <br> &nbsp;</td>
                         <td class="item-group">&nbsp;</td>
-                        <td class="text-right item-group">&nbsp;</td>  
+                        <td class="text-right item-group">&nbsp;</td>
                         <td class="item-group">&nbsp;</td>
                         <td class="text-right item-group">&nbsp;</td>
                     </tr>
@@ -410,7 +413,10 @@
 
             <tr>
                 <td>(___________________)</td>
-                <td><b>( Febrian Nurrohman )</b></td>
+                <td>
+                    <b><u>( Febrian Nurrohman )</u></b> <br>
+                    SIP. NR51712601020533
+                </td>
                 <td>
                     <b><u>M. Taufik Krisdianto</u></b><br>
                     Direktur
@@ -418,7 +424,7 @@
             </tr>
         </table>
 
-        <div style="border: 0.5px solid black;width: 100%;line-height:90% ; margin-bottom:11px">
+        <div style="border-top: 0.5px solid black;width: 100%;line-height:90% ">
             <p style="font-size:90%;text-align:center"><b> Pembayaran dapat ditransfer ke Rek : <b>{{ $bank->nama }}
                         No. {{ $bank->nomor }}
                     </b> a/n PT Syahid Husada Dewata </b></p>

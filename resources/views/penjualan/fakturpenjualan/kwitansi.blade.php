@@ -120,7 +120,7 @@
 
                             </td>
                             <td width="40%" style=' text-align:center; vertical-align:top;border: 1px double white'>
-                                <h3 style="margin-top: -10px">Denpasar {{ $tanggal }}</h3>
+                                <h3 style="margin-top: -10px">Denpasar, {{ $tanggal }}</h3>
                                 <p style="margin-top: -10px">Yang menerima, </p>
                                 <h3 style="margin-top: -10px">PT SYAHID HUSADA DEWATA</h3>
                                 <br><br><br><br><br><br>
