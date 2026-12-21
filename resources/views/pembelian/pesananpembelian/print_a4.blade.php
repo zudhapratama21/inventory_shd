@@ -295,11 +295,13 @@
 
         <tr>
             <td>
-                <b><u>M. Taufik Krisdianto</u></b><br>
+                <u>M. Taufik Krisdianto</u><br>
                 Direktur
             </td>
-            <td><b>( Febrian Nurrohman )</b></td>
-            <td>(___________________)</td>
+            <td> Febrian Nurrohman <br>
+                SIP. NR51712601020533
+            </td>
+            <td>(___________________)</td>        
         </tr>
     </table>
 
