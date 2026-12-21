@@ -298,7 +298,7 @@
                 <u>M. Taufik Krisdianto</u><br>
                 Direktur
             </td>
-            <td> Febrian Nurrohman <br>
+            <td> <u>Febrian Nurrohman</u> <br>
                 SIP. NR51712601020533
             </td>
             <td>(___________________)</td>        
