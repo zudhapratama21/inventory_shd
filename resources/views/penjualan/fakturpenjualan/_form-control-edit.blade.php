@@ -121,6 +121,8 @@
                             <th>Nama Barang</th>
                             <th>Satuan</th>
                             <th>Qty</th>
+                            <th>Qty Pesanan</th>
+                            <th>Qty Sisa </th>
                             <th>Kena PPn ?</th>
                             <th>Harga</th>
                             <th>Diskon(%)</th>

@@ -145,6 +145,14 @@
                             name: 'qty'
                         },
                         {
+                            data: 'qty_pesanan',
+                            name: 'qty_pesanan'
+                        },
+                        {
+                            data: 'qty_sisa',
+                            name: 'qty_sisa'
+                        },
+                        {
                             data: 'ppn',
                             name: 'ppn'
                         },
@@ -212,7 +220,7 @@
                 });
             }
 
-            function updatesj(id) {
+            function updatesj(id,qty_pesanan, qty_sisa) {
                 var product_id = document.getElementById('product_id').value;
                 var qty = document.getElementById('qty').value;
                 var satuan = document.getElementById('satuan').value;
@@ -221,6 +229,15 @@
                 var diskon_persen = document.getElementById('diskon_persen').value;
                 var diskon_rp = document.getElementById('diskon_rp').value;
                 var keterangan = document.getElementById('keterangan').value;
+
+                if (qty > (qty_sisa + qty_pesanan) ) {
+                    iziToast.error({
+                        title: 'error',
+                        message: 'Qty melebihi sisa yang tersedia',
+                        position: 'topRight',
+                    });
+                    return;
+                }
 
                 $.ajax({
                     type: 'POST',

@@ -95,7 +95,9 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-light-primary font-weight-bold"
                     data-dismiss="modal">Close</button>
-                <button type="button" onclick="updatesj({{ $fakturpenjualandet->id }});"
+                <button type="button" onclick="updatesj({{ $fakturpenjualandet->id }} , 
+                                    {{ $fakturpenjualandet->pengirimanbarangdetail ? $fakturpenjualandet->pengirimanbarangdetail->qty : null }} , 
+                                    {{ $fakturpenjualandet->pengirimanbarangdetail ? $fakturpenjualandet->pengirimanbarangdetail->qty_sisa : null }});"
                     class="btn btn-success ">Submit</button>
             </div>
         </div>

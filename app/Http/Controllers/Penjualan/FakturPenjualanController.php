@@ -1329,15 +1329,11 @@ class FakturPenjualanController extends Controller
             $next = $urut;
         }
 
-
-
         $no_perusahaan =  $tahun . '.' . str_pad($next, 5, '0', STR_PAD_LEFT);
-
         $data = [
             'no_urut' => $next,
             'kode' => $no_perusahaan
         ];
-
 
         DB::commit();
         return $data;
@@ -1381,7 +1377,7 @@ class FakturPenjualanController extends Controller
 
     public function loadfj(Request $request)
     {
-        $fakturpenjualandet = FakturPenjualanDetail::with(['products:id,nama'])->where('faktur_penjualan_id', '=', $request->id)->get();
+        $fakturpenjualandet = FakturPenjualanDetail::with(['products:id,nama' , 'pengirimanbarangdetail'])->where('faktur_penjualan_id', '=', $request->id)->get();
         return Datatables::of($fakturpenjualandet)
             ->editColumn('nama', function ($sj) {
                 return $sj->products->nama;
@@ -1392,6 +1388,12 @@ class FakturPenjualanController extends Controller
                 } else {
                     return $sj->satuan;
                 }
+            })
+             ->editColumn('qty_pesanan', function ($sj) {
+               return $sj->pengirimanbarangdetail ? $sj->pengirimanbarangdetail->qty : 0;
+             })
+             ->editColumn('qty_sisa', function ($sj) {
+                return $sj->pengirimanbarangdetail ? $sj->pengirimanbarangdetail->qty_sisa : 0;
             })
             ->editColumn('hargajual', function ($sj) {
                 return number_format($sj->hargajual, 2, ',', '.');
@@ -1427,7 +1429,7 @@ class FakturPenjualanController extends Controller
 
     public function editDetail(Request $request)
     {
-        $fakturpenjualandet = FakturPenjualanDetail::where('id', $request->id)->with('products')->first();
+        $fakturpenjualandet = FakturPenjualanDetail::where('id', $request->id)->with('products','pengirimanbarangdetail')->first();
         $satuan = Satuan::get();
         return view('penjualan.fakturpenjualan.modal.editdetail', compact('fakturpenjualandet', 'satuan'));
     }
