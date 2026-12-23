@@ -24,9 +24,7 @@
                             <label class="col-lg-2 col-form-label">Qty</label>
                             <div class="col-lg-2">
                                 <input type="number" class="form-control" id="qty" name="qty"
-                                    value="{{ $item['qty'] }}"
-                                    @if ($item['pengiriman_barang_id'] != null) readonly="readonly" disabled="disabled"                                                                                                                
-                                    @endif
+                                    value="{{ $item['qty_sisa'] }}"                                   
                                     />
                             </div>
                         </div>
@@ -76,15 +74,12 @@
                                     value="{{ $item['keterangan'] }}" />
                             </div>
                         </div>                    
-
                     </div>
-
-
                 </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="button" onclick="updatesj()" class="btn btn-primary">Save changes</button>
+                <button type="button" onclick="updatesj({{ $item['qty_sisa'] }})" class="btn btn-primary">Save changes</button>
             </div>
         </div>
     </div>

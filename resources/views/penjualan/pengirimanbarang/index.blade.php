@@ -151,6 +151,7 @@
                     },   
                     {
                         data: 'status',
+                        searchable: false,
                         render: function(data) {
                             if (data == 1) {
                                 return '<span class="label label-danger label-pill label-inline mr-2">Belum Input Expired / Lot</span>';

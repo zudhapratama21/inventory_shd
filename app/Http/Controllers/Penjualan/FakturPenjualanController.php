@@ -855,7 +855,8 @@ class FakturPenjualanController extends Controller
                         'pengiriman_barang_id' => $detail->pengiriman_barang_id,
                         'product_id' => $detail->product_id,
                         'nama_product' => $detail->products->nama,
-                        'qty' => $detail->qty,
+                        'qty' => $detail->qty_sisa,
+                        'qty_sisa' => $detail->qty_sisa,
                         'satuan' => $detail->satuan,
                         'beda_satuan' => $detail->beda_satuan,
                         'satuan_konversi' => $detail->satuan_konversi,
@@ -901,6 +902,7 @@ class FakturPenjualanController extends Controller
                     'nama'            => $value['nama_product'],
                     'ppn'            => $value['ppn'] . '%',
                     'qty'             => $value['qty'] ?? 0,
+                    'qty_sisa'        => $value['qty_sisa'] ?? 0,
                     'satuan'          => $satuan,
                     'hargajual'       => number_format($value['hargajual'] / (1 + ($value['ppn'] / 100)), 2, ',', '.'),
                     'diskon_persen'   => number_format($value['diskon_persen'], 2, ',', '.'),
@@ -1037,6 +1039,7 @@ class FakturPenjualanController extends Controller
             'product_id' => $request->product_id,
             'nama_product' => $request->nama,
             'qty' => $request->qty,
+            'qty_sisa' => $request->qty_sisa,
             'satuan' => $request->satuan,
             'beda_satuan' => null,
             'satuan_konversi' => null,
@@ -1437,7 +1440,28 @@ class FakturPenjualanController extends Controller
             $total_diskon = ($subtotal * ($request->diskon_persen / 100)) + $request->diskon_rp;
             $total = $subtotal - $total_diskon;
 
-            FakturPenjualanDetail::where('id', $request->id)->update([
+            $fpdet = FakturPenjualanDetail::where('id', $request->id)->first();
+
+             if ($fpdet->pengiriman_barang_detail_id !== null) {
+                $pbdetail = PengirimanBarangDetail::where('id', $fpdet->pengiriman_barang_detail_id)->first();                
+                $qty_sisa = $pbdetail->qty_sisa + $fpdet->qty - $request->qty;
+                $pbdetail->update([
+                    'qty_sisa' => $qty_sisa
+                ]);
+
+                $pb = PengirimanBarang::where('id', $fpdet->pengirimanbarang_id)->first();
+                if ($qty_sisa == 0) {
+                    $pb->update([
+                        'status_sj_id' => 4
+                    ]);                    
+                }else{
+                    $pb->update([
+                        'status_sj_id' => 3
+                    ]);
+                }                
+            }
+            
+            $fpdet->update([
                 'qty' => $request->qty,
                 'satuan' => $request->satuan,
                 'hargajual' => $request->hargajual,

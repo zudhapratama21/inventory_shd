@@ -110,6 +110,7 @@
                             <th>Nama Barang</th>
                             <th>Satuan</th>
                             <th>Qty</th>
+                            <th>Qty Sisa SJ</th>
                             <th>Kena PPn ?</th>
                             <th>Harga</th>
                             <th>Diskon(%)</th>

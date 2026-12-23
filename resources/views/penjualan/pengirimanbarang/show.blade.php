@@ -66,9 +66,7 @@
                                             <th class="text-left font-weight-bold text-muted text-uppercase">Qty Pesanan
                                             </th>
                                             <th class="text-left font-weight-bold text-muted text-uppercase">Qty Sisa
-                                            </th>
-                                            <th class="text-left font-weight-bold text-muted text-uppercase">Qty Terima
-                                            </th>
+                                            </th>                                            
                                             <th class="text-left font-weight-bold text-muted text-uppercase">Keterangan
                                             </th>
                                         </tr>
@@ -83,9 +81,8 @@
                                             @else
                                                 <td class="text-left pt-7">{{ $a->satuan }}</td>
                                             @endif                                            
-                                            <td class=" pt-7 text-left">{{ $a->qty_pesanan }}</td>
-                                            <td class=" pt-7 text-left">{{ $a->qty_sisa }}</td>
                                             <td class=" pt-7 text-left">{{ $a->qty }}</td>
+                                            <td class=" pt-7 text-left">{{ $a->qty_sisa }}</td>                                            
                                             <td class=" pt-7 text-left">{{ $a->keterangan }}</td>
                                         </tr>
                                         @endforeach

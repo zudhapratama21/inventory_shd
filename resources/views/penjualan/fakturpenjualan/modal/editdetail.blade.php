@@ -26,7 +26,7 @@
                             <div class="col-lg-2">
                                 <input type="number" class="form-control" id="qty" name="qty"
                                     value="{{ $fakturpenjualandet->qty }}"
-                                    @if ($fakturpenjualandet->pengirimanbarang_id != null) readonly @endif />
+                                />
                             </div>
                         </div>
                         <div class="form-group row">

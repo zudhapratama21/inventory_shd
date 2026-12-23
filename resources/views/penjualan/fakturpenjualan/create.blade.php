@@ -243,6 +243,10 @@
                             name: 'qty'
                         },
                         {
+                            data: 'qty_sisa',
+                            name: 'qty_sisa'
+                        },
+                        {
                             data: 'ppn',
                             name: 'ppn'
                         },
@@ -310,7 +314,7 @@
                 });
             }
 
-            function updatesj() {
+            function updatesj(qty_sisa) {
 
                 var product_id = document.getElementById('product_id').value;
                 var qty = document.getElementById('qty').value;
@@ -320,6 +324,16 @@
                 var diskon_persen = document.getElementById('diskon_persen').value;
                 var diskon_rp = document.getElementById('diskon_rp').value;
                 var keterangan = document.getElementById('keterangan').value;
+
+                if (qty_sisa < qty) {
+                    iziToast.error({
+                        title: 'error',
+                        message: 'Qty tidak boleh lebih besar dari Qty Sisa SJ',
+                        position: 'topRight',
+                    });
+                    return;                    
+                }
+
                 $.ajax({
                     type: 'POST',
                     url: '{{ route('fakturpenjualan.updatesj') }}',
