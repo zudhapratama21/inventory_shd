@@ -300,6 +300,16 @@
                 var tanggal = document.getElementById('tgl1').value;
                 var keterangan = document.getElementById('keterangan').value;
 
+                // Validasi customer dan tanggal
+                if (customer == '' || tanggal == '') {
+                    iziToast.info({
+                        title: 'Informasi',
+                        message: 'Customer dan tanggal wajib diisi!',
+                        position: 'topRight',
+                    });
+                    return;
+                }
+
                 $.ajax({
                     type: 'POST',
                     url: '{{ route('pengirimanbarang.storePB') }}',
@@ -325,7 +335,7 @@
                             title: 'success',
                             message: 'Data berhasil ditambahkan',
                             position: 'topRight',
-                        });                        
+                        });
 
                         setTimeout(function() {
                             window.location.href = "{{ route('pengirimanbarang.index') }}";
