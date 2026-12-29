@@ -121,7 +121,7 @@ class ProductImport implements ToCollection
                     'product_id' => $product->id,
                     'qty'       => $row[2],
                     'stok'      => $row[4],
-                    'hpp'       => '-',
+                    'hpp'       => 0,
                     'jenis'     => 'AJS',
                     'jenis_id'  => $kode,
                 ]);
