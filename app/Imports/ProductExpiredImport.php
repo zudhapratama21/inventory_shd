@@ -126,7 +126,7 @@ class ProductExpiredImport implements ToCollection
                     'product_id' => $product->id,
                     'qty'       => $row[2],
                     'stok'      => $row[5],
-                    'hpp'       => $product->hpp,
+                    'hpp'       => 0,
                     'jenis'     => 'AJS',
                     'jenis_id'  => $kode,
                 ]);
