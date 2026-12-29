@@ -1,7 +1,7 @@
 <div class="card-body">
     <div class="form-group">
         <label>Merk *:</label>
-        <select class="form-control select2" id="merk" name="merk_id">
+        <select class="form-control select2" id="merk" name="merk_id" required>
             <option value="">Pilih Merk</option>
             @foreach ($merks as $mrk)
                 @if ($product->merk_id == $mrk->id)
@@ -22,7 +22,7 @@
     <div class="form-group">
         <label>Nama Barang *:</label>
         <input type="text" name="nama" value="{{ old('nama') ?? $product->nama }}"
-            class="form-control @error('nama') is-invalid @enderror" placeholder="Masukkan Nama Product" />
+            class="form-control @error('nama') is-invalid @enderror" placeholder="Masukkan Nama Product" required/>
         @error('nama')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
@@ -31,7 +31,7 @@
     <div class="form-group">
         <label>Kode Item *:</label>
         <input type="text" name="kode_item" value="{{ old('kode_item') ?? $product->kode_item }}"
-            class="form-control @error('kode_item') is-invalid @enderror" placeholder="Masukkan Kode Item" />
+            class="form-control @error('kode_item') is-invalid @enderror" placeholder="Masukkan Kode Item" required/>
         @error('kode_item')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
@@ -39,7 +39,7 @@
 
     <div class="form-group">
         <label>Kategori *:</label>
-        <select class="form-control select2" id="productcategory" name="productcategory_id">
+        <select class="form-control select2" id="productcategory" name="productcategory_id" required>
             <option value="">Pilih Merk</option>
             @foreach ($productcategories as $mrk)
                 @if ($product->productcategory_id == $mrk->id)
@@ -57,7 +57,7 @@
 
     <div class="form-group">
         <label>Sub Kategori *:</label>
-        <select class="form-control select2" id="productsubcategory" name="productsubcategory_id">
+        <select class="form-control select2" id="productsubcategory" name="productsubcategory_id" required>
             @foreach ($productsubcategories as $kotax)
                 @if ($product->productsubcategory_id == $kotax->id)
                     <option selected="selected" value="{{ $kotax->id }}">{{ $kotax->nama }}</option>
@@ -111,7 +111,7 @@
 
     <div class="form-group">
         <label>Satuan *:</label>
-        <select class="form-control select2" id="satuan" name="satuan">
+        <select class="form-control select2" id="satuan" name="satuan" required>
             <option value="">Pilih Merk</option>
             @foreach ($satuans as $mrk)
                 @if ($product->satuan == $mrk->nama)
@@ -158,7 +158,7 @@
         <label>No Ijin Edar :</label>
         <input type="text" name="no_ijinedar" value="{{ old('no_ijinedar') ?? $product->no_ijinedar }}"
             class="form-control @error('no_ijinedar') is-invalid @enderror"
-            placeholder="Masukkan No Ijin Edar Product" />
+            placeholder="Masukkan No Ijin Edar Product" required/>
         @error('no_ijinedar')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
@@ -254,7 +254,7 @@
     <div class="form-group row">
         <div class="col-lg-3">
             <label>Stok Awal</label>
-            <input type="number" class="form-control" name="stok" value="{{ $product->stok ?? 0 }}" />
+            <input type="number" class="form-control" name="stok" value="{{ $product->stok ?? 0 }}" required/>
         </div>
     </div>
     <div class="separator separator-dashed my-5"></div>
@@ -263,7 +263,7 @@
         <div class="radio-inline">
             <label class="radio">
                 <input type="radio" @if ($product->status == 'Aktif') checked="checked" @endif value="Aktif"
-                    name="status" />
+                    name="status"  />
                 <span></span>
                 Aktif
             </label>

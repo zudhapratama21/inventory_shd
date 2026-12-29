@@ -160,7 +160,7 @@
         <table class="border mt-10">
             <thead style="font-size: 11px">
                 <tr class="text-center text-bold">
-                    <th width="6%" >Kuantum</th>
+                    <th width="6%">Kuantum</th>
                     <th width="8%">Kode Item</th>
                     <th width="30%">Nama Barang</th>
                     <th width="12%">EXP</th>
@@ -172,7 +172,7 @@
             </thead>
             <tbody style="font-size: 11px">
                 <?php
-                $no = 0;  
+                $no = 0;
                 ?>
 
                 @foreach ($fakturpenjualandetails as $item)
@@ -182,53 +182,102 @@
                     } else {
                         $merks = '';
                     }
+                    
+                    $qty = 0;
                     ?>
                     @if ($item->pengirimanbarang_id != null)
-                        @foreach ($item->pengirimanbarangdetail->stokexpdetail as $exp)
+                        @if ($item->products->status_exp == 1)
+                            @foreach ($item->fakturpenjualanexpired as $exp)
+                                {{ $no++ }}
+                                @if ($item->products->no_ijinedar)
+                                    {{ $no++ }}
+                                @endif
+                                
+                                <?php
+                                    if ($item->beda_satuan == 'on') {
+                                        $qty = $exp->qty / $item->qty_konversi;
+                                    } else {
+                                        $qty = $exp->qty;
+                                    }
+                                ?>
+
+                                <tr style="font-size: 12px;">
+                                    <td class="text-center item-group">{{ $qty }} {{ $item->satuan }}</td>
+                                    <td class="item-group text-center">{{ $item->products->kode_item }}</td>
+                                    <td class="item-group" style="font-size: 12px;">
+                                        {{ $merks }} {{ $item->products->nama }}
+                                        @if ($item->products->no_ijinedar)
+                                            <br>{{ $item->products->no_ijinedar }}
+                                        @endif
+                                    </td>
+                                    <td class="text-center item-group">
+                                        @if ($item->products->status_exp == 1)
+                                            {{ \Carbon\Carbon::parse($exp->tanggal)->format('F Y') }}
+                                        @else
+                                            <span>-</span>
+                                        @endif
+
+                                    </td>
+                                    <td class="text-center item-group">{{ $exp->lot }}</td>
+                                    <td class="item-group">
+                                        <span style="float:left">Rp.</span>
+                                        <span style="float:right">
+                                            {{ number_format($item->hargajual, 0, ',', '.') }}
+                                        </span>
+                                    </td>
+                                    <td class="text-center item-group">
+                                        {{ number_format($item->diskon_persen, 0, ',', '.') }}%
+                                    </td>
+
+                                    <td class="item-group">
+                                        <table width="100%" class="no-border">
+                                            <tr>
+                                                <td style="width: 30%" class="text-left">Rp.</td>
+                                                <td style="width: 50%" class="text-right">
+                                                    {{ number_format($item->hargajual * $qty, 0, ',', '.') }}
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @else
                             {{ $no++ }}
                             @if ($item->products->no_ijinedar)
                                 {{ $no++ }}
                             @endif
                             <tr style="font-size: 12px;">
-                                <td class="text-center item-group">{{ $exp->qty * -1 }} {{ $item->satuan }}</td>
-                                <td class="item-group text-center">{{ $item->products->kode_item }}</td>
-                                <td class="item-group" style="font-size: 12px;">
+                                <td class="text-center item-group">{{ $item->qty }} {{ $item->satuan }}</td>
+                                <td class="text-center item-group">{{ $item->products->kode_item }}</td>
+                                <td class="item-group">
                                     {{ $merks }} {{ $item->products->nama }}
-                                    @if ($item->products->no_ijinedar)                                        
-                                        <br>{{ $item->products->no_ijinedar }}`
+                                    @if ($item->products->no_ijinedar)
+                                        <br>{{ $item->products->no_ijinedar }}
                                     @endif
                                 </td>
-                                <td class="text-center item-group">
-                                    @if ($item->products->status_exp == 1)
-                                        {{ \Carbon\Carbon::parse($exp->stockExp->tanggal)->format('F Y') }}
-                                    @else
-                                        <span>-</span>
-                                    @endif
-
-                                </td>
-                                <td class="text-center item-group">{{ $exp->stockExp->lot }}</td>
+                                <td class="text-center item-group">-</td>
+                                <td class="text-center item-group">-</td>
                                 <td class="item-group">
                                     <span style="float:left">Rp.</span>
                                     <span style="float:right">
                                         {{ number_format($item->hargajual, 0, ',', '.') }}
                                     </span>
                                 </td>
-                                <td class="text-center item-group">
-                                    {{ number_format($item->diskon_persen, 0, ',', '.') }} %
+                                <td class="text-center item-group"> {{ number_format($item->diskon_persen, 0, ',', '.') }}%
                                 </td>
-
                                 <td class="item-group">
                                     <table width="100%" class="no-border">
                                         <tr>
                                             <td style="width: 30%" class="text-left">Rp.</td>
                                             <td style="width: 50%" class="text-right">
-                                                {{ number_format($item->hargajual * ($exp->qty * -1), 0, ',', '.') }}
+                                                {{ number_format($item->hargajual * $item->qty, 0, ',', '.') }}
                                             </td>
                                         </tr>
                                     </table>
                                 </td>
                             </tr>
-                        @endforeach
+                                
+                        @endif
                     @else
                         {{ $no++ }}
                         @if ($item->products->no_ijinedar)
@@ -414,7 +463,7 @@
             <tr>
                 <td>(___________________)</td>
                 <td>
-                    <b><u>( Febrian Nurrohman )</u></b> <br>
+                    <b><u>Febrian Nurrohman</u></b> <br> 
                     SIP. NR51712601020533
                 </td>
                 <td>

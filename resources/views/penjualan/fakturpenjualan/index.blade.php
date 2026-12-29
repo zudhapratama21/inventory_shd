@@ -82,6 +82,7 @@
                                             <th>Kode</th>
                                             <th>No Perusahaan</th>
                                             <th>Customer</th>
+                                            <th>Status</th>
                                             <th style="width: 15%">Action</th>
                                         </tr>
                                     </thead>
@@ -142,6 +143,17 @@
                         name: 'customers.nama'
                     },
                     {
+                        data: 'status',
+                        searchable: false,
+                        render: function(data) {
+                            if (data == 1) {
+                                return '<span class="label label-success label-pill label-inline mr-2">Proses Selesai</span>';                        
+                            } else{
+                                return '<span class="label label-warning label-pill label-inline mr-2">Belum Input Expired / Lot</span>';
+                            }
+                        },
+                    },
+                    {
                         data: 'action',
                         render: function(data) {
                             return htmlDecode(data);
@@ -176,7 +188,7 @@
             var txt = document.createElement('textarea');
             txt.innerHTML = data;
             return txt.value;
-        }      
+        }
 
         function hapus(id) {
             Swal.fire({

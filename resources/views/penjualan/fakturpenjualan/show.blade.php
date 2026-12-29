@@ -230,7 +230,7 @@
                             <div class="col-md-9">
                                 <div class="d-flex justify-content-between">
                                     <div class="d-flex justify-content-between ">
-                                        @can('fakturpenjualan-create')
+                                        @if ($fakturpenjualan->status_exp == 1)
                                             <button type="button" class="btn btn-danger dropdown-toggle mr-2"
                                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Print &
                                                 Download</button>
@@ -246,22 +246,26 @@
                                                     <i class="flaticon2-print font-weight-bold"></i> Faktur A5
                                                 </button>
                                             </div>
-                                        @endcan
-
-                                        @can('fakturpenjualan-delete')
-                                            <button type="button" class="btn btn-success" data-toggle="modal"
-                                                data-target="#kwitansi">
-                                                <i class="flaticon2-print font-weight-bold"></i> Kwitansi
-                                            </button>
-                                        @endcan
+                                        @endif
 
 
-                                        @can('fakturpenjualan-delete')
-                                            <button type="button" class="btn btn-primary ml-4" data-toggle="modal"
-                                                data-target="#modaltandaterima">
-                                                <i class="flaticon-tool "></i> Tanda Terima
-                                            </button>
-                                        @endcan
+
+
+
+
+                                        <button type="button" class="btn btn-success" data-toggle="modal"
+                                            data-target="#kwitansi">
+                                            <i class="flaticon2-print font-weight-bold"></i> Kwitansi
+                                        </button>
+
+
+
+
+                                        <button type="button" class="btn btn-primary ml-4" data-toggle="modal"
+                                            data-target="#modaltandaterima">
+                                            <i class="flaticon-tool "></i> Tanda Terima
+                                        </button>
+
 
                                     </div>
 

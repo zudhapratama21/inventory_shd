@@ -608,6 +608,18 @@ Route::middleware('has.role')->prefix('penjualan')->group(function () {
 
         Route::post('tandaterima/{id}', [FakturPenjualanController::class, 'tandaTerima'])->name('fakturpenjualan.tandaterima');
         Route::put('edittandaterima/{id}', [FakturPenjualanController::class, 'editTandaTerima'])->name('fakturpenjualan.edittandaterima');
+
+        // ========================== faktur penjualan expired ==========================
+        Route::get('setexpired/{id}', [FakturPenjualanController::class, 'setExpired'])->name('fakturpenjualan.setexpired');
+        Route::get('setdaftarkirim/{id}', [FakturPenjualanController::class, 'setDaftarKirim'])->name('fakturpenjualan.setdaftarkirim');
+
+        Route::post('daftarproduk', [FakturPenjualanController::class, 'daftarproduk'])->name('fakturpenjualan.daftarproduk');
+        Route::post('daftarprodukkirim', [FakturPenjualanController::class, 'daftarprodukkirim'])->name('fakturpenjualan.daftarprodukkirim');
+
+        Route::post('formbarang', [FakturPenjualanController::class, 'formbarang'])->name('fakturpenjualan.formbarang');
+        Route::post('submitbarang', [FakturPenjualanController::class, 'submitbarang'])->name('fakturpenjualan.submitbarang');
+
+        Route::post('hapusbarang', [FakturPenjualanController::class, 'hapusbarang'])->name('fakturpenjualan.hapusbarang');
     });
 
     Route::prefix('pembayaranhutang')->group(function () {

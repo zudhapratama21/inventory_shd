@@ -28,6 +28,7 @@ class FakturPenjualanDetail extends Model
         'satuan',
         'satuan_konversi',
         'qty_konversi',        
+        'status_exp',
     ];
 
     public function products()
@@ -46,4 +47,11 @@ class FakturPenjualanDetail extends Model
     {
         return $this->belongsTo(PengirimanBarangDetail::class, 'pengiriman_barang_detail_id', 'id');
     }
+
+  
+    public function fakturpenjualanexpired()
+    {
+        return $this->hasMany(FakturPenjualanDetailExpired::class, 'faktur_penjualan_detail_id');
+    }
+    
 }

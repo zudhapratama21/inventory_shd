@@ -108,13 +108,13 @@
                                                 <td>
                                                     <div style="text-align:center;">
                                                         <div class="d-flex flex-nowrap">
-
-                                                            @can('pengirimanbarang-create')
+                                                            @if ($item->products->status_exp == 1)
                                                                 <a href="{{ route('pengirimanbarang.setdaftarkirim', ['id' => $item->id]) }}"
                                                                     class="btn btn-outline-primary btn-sm">
                                                                     <i class="flaticon2-check-mark"></i> Pilih
                                                                 </a>
-                                                            @endcan
+                                                            @endif                                                           
+
                                                         </div>
                                                     </div>
                                                 </td>

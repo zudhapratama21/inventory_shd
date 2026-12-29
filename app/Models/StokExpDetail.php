@@ -18,6 +18,7 @@ class StokExpDetail extends Model
         'stok_exp_id',
         'product_id',
         'qty',
+        'qty_sisa',
         'id_po',
         'id_po_detail',
         'id_pb',
@@ -52,10 +53,14 @@ class StokExpDetail extends Model
     {
         return $this->belongsTo(StokExp::class, 'stok_exp_id', 'id');
     }
-    
-  
+      
     public function pengirimandetail()
     {
         return $this->belongsTo(PengirimanBarangDetail::class, 'id_sj_detail', 'id');
+    }
+
+    public function fakturDetExpired()
+    {
+        return $this->hasMany(FakturPenjualanDetailExpired::class, 'stokdet_exp_id', 'id');
     }
 }

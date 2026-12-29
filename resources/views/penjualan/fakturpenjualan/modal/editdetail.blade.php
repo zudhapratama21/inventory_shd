@@ -26,6 +26,12 @@
                             <div class="col-lg-2">
                                 <input type="number" class="form-control" id="qty" name="qty"
                                     value="{{ $fakturpenjualandet->qty }}"
+
+                                    @if ($fakturpenjualandet->status_exp == 1)
+                                        @if ($fakturpenjualandet->products->status_exp == 1)
+                                            disabled                                            
+                                        @endif                                                                                                                    
+                                    @endif
                                 />
                             </div>
                         </div>

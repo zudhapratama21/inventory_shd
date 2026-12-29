@@ -17,6 +17,7 @@ use App\Models\Bank;
 use App\Models\Customer;
 use Illuminate\Support\Facades\Auth;
 use App\Models\FakturPenjualanDetail;
+use App\Models\FakturPenjualanDetailExpired;
 use App\Models\Kategoripesanan;
 use App\Models\Komoditas;
 use App\Models\LogNoFakturPajak;
@@ -28,6 +29,7 @@ use App\Models\PesananPenjualanDetail;
 use App\Models\Product;
 use App\Models\Sales;
 use App\Models\Satuan;
+use App\Models\StokExpDetail;
 use App\Models\TempBiaya;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -69,7 +71,10 @@ class FakturPenjualanController extends Controller
             })
             ->addColumn('customer', function (FakturPenjualan $sj) {
                 return $sj->customers->nama;
-            })
+            })       
+             ->editColumn('status', function (FakturPenjualan $sj) {
+                    return $sj->status_exp;
+            })       
             ->addColumn('action', function ($row) {
                 $editUrl = route('fakturpenjualan.edit', ['fakturpenjualan' => $row->id]);
                 $showUrl = route('fakturpenjualan.show', ['fakturpenjualan' => $row->id]);
@@ -326,6 +331,13 @@ class FakturPenjualanController extends Controller
             $pb = [];
 
             foreach ($faktur->fakturpenjualandetail as $item) {
+                $fakturexp = FakturPenjualanDetailExpired::where('faktur_penjualan_detail_id', $item->id)->first();
+                if ($fakturexp) {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Faktur ini sudah memiliki data Expired , hapus dulu data Expired'
+                    ], 422);
+                } 
                 // ubah qty sisa yang ada di pengiriman det
                 if ($item->pengiriman_barang_detail_id) {
                     $qty = PengirimanBarangDetail::where('id', $item->pengiriman_barang_detail_id)->first();
@@ -479,9 +491,10 @@ class FakturPenjualanController extends Controller
 
     public function print_a4(Request $request, FakturPenjualan $fakturpenjualan)
     {
-        $fakturpenjualandetails = FakturPenjualanDetail::with('pengirimanbarangdetail.stokexpdetail.stockExp', 'products.merks')
+        $fakturpenjualandetails = FakturPenjualanDetail::with('fakturpenjualanexpired', 'products.merks')
             ->where('faktur_penjualan_id', '=', $fakturpenjualan->id)->get();
-
+        
+        // dd($fakturpenjualandetails);
 
         $bank = Bank::where('id', $request->bank)->first();
         $jmlBaris  = $fakturpenjualandetails->count();
@@ -504,7 +517,7 @@ class FakturPenjualanController extends Controller
 
     public function print_a5(Request $request, FakturPenjualan $fakturpenjualan)
     {
-        $fakturpenjualandetails = FakturPenjualanDetail::with('pengirimanbarangdetail.stokexpdetail.stockExp', 'products.merks')
+        $fakturpenjualandetails = FakturPenjualanDetail::with('fakturpenjualanexpired', 'products.merks')
             ->where('faktur_penjualan_id', '=', $fakturpenjualan->id)->get();
 
 
@@ -1159,15 +1172,17 @@ class FakturPenjualanController extends Controller
                 'no_sp_customer' => $request->no_sp_customer,
                 'tanggal_sp_customer' => $request->tanggal_sp_customer,
                 'keterangan' => $request->keterangan,
+                'status_exp' => 0,
             ]);
+            $status_exp = 0;
             // looping data yang ada di session item dan simpan ke faktur penjualan detail
             foreach ($sessionItem as $item) {
 
                 $pbid[$item['product_id']] = [
                     'pengirimanbarang_id' => $item['pengiriman_barang_id']
-                ];
+                ];                                            
 
-                FakturPenjualanDetail::create([
+                $fakturdet = FakturPenjualanDetail::create([
                     'faktur_penjualan_id' => $fakturpenjualan->id,
                     'product_id' => $item['product_id'],
                     'pengirimanbarang_id' => $item['pengiriman_barang_id'],
@@ -1185,12 +1200,15 @@ class FakturPenjualanController extends Controller
                     'satuan' => $item['satuan'],
                     'satuan_konversi' => $item['satuan_konversi'],
                     'qty_konversi' => $item['qty_konversi'],
-                ]);
+                ])->id;
+
+
                 $subtotal += $item['subtotal'];
                 $total_diskon += $item['total_diskon'];
                 $total += $item['total'];
 
                 // ubah qty_sisa yang ada di pengiriman barang 
+                $pbdetail = null;
                 if ($item['pengiriman_barang_detail_id']) {
                     $pbdetail = PengirimanBarangDetail::where('id', $item['pengiriman_barang_detail_id'])->first();
                     $stokpb = $pbdetail->qty_sisa;
@@ -1204,14 +1222,52 @@ class FakturPenjualanController extends Controller
                     'diskon_persen' => $item['diskon_persen'],
                     'diskon_rp' => $item['diskon_rp'],
                 ]);
-            }
 
+                // pertama cek dlu apakah product exp atau non exp
+                $product = Product::where('id', $item['product_id'])->first();
+                if ($product->status_exp == 0) {
+                    // kalau non exp maka status_exp langsung 1
+                    $status_exp = 1;
+                } else {
+                    // kalau exp maka cek dlu apakah qty nya sama dengan yang ada di surat jalan atau tidak 
+                    if ($pbdetail) {                        
+                        if ($pbdetail->qty == $item['qty']) {
+                            $status_exp = 1;
+                            // kalau qty sama di surat jalan maka status_exp 1 dan stock exp detail akan langsung input ke faktur penjualan expired 
+                            $stockdet = StokExpDetail::with('stockExp')->where('id_sj_detail', $pbdetail->id)->get();
+                            foreach ($stockdet as $key) {
+                                FakturPenjualanDetailExpired::create([
+                                    'faktur_penjualan_detail_id' => $fakturdet,
+                                    'stokdet_exp_id' => $key->id,
+                                    'product_id' => $key->product_id,
+                                    'tanggal_exp' => $key->stockExp->tanggal,
+                                    'lot' => $key->stockExp->lot,
+                                    'qty' => $key->qty * -1,    
+                                ]);
+                            }
+                        } else {
+                            $status_exp = 0;
+                        }                        
+                    }                
+                }       
+                
+                FakturPenjualanDetail::where('id', $fakturdet)->update([
+                    'status_exp' => $status_exp
+                ]);
+
+            }
 
 
             // setelah itu hitung grandtotal dan update ke faktur penjualan
             $total = $subtotal - $total_diskon + ($biaya['ongkir'] ?? 0);
             $ppn = ($total) * 11 / 100;
             $grandtotal = ($total) + $ppn +  ($biaya['materai'] ?? 0);
+
+            $fakturdetail = FakturPenjualanDetail::where('faktur_penjualan_id',$fakturpenjualan->id)->where('status_exp',0)->first();
+            $stats_exp = 1;        
+            if ($fakturdetail) {
+                $stats_exp =  0;
+            }
 
             FakturPenjualan::where('id', $fakturpenjualan->id)->update([
                 'subtotal' => $subtotal,
@@ -1221,6 +1277,7 @@ class FakturPenjualanController extends Controller
                 'ppn' => $ppn,
                 'grandtotal' => $grandtotal,
                 'materai' => $biaya['materai'] ?? 0,
+                'status_exp' => $stats_exp
             ]);
 
             // setelah itu cek juga yang ada di surat jalan apakah semuanya sudah terfaktur setiap surat jalan , kalau sudah update surat jalannya menjadi sudah terfaktur / terfaktur sebagian 
@@ -1318,12 +1375,17 @@ class FakturPenjualanController extends Controller
 
     public function kodePerusahaan($urut, $tanggal)
     {
+        // dd($urut);
+
+
         DB::beginTransaction();
 
         $tahun = Carbon::parse($tanggal)->format('y');
-        $max = FakturPenjualan::whereYear('tanggal', $tahun)->lockForUpdate()->max('no_urut');
+        $tahunFull = Carbon::parse($tanggal)->format('Y');
+        $max = FakturPenjualan::whereYear('tanggal', $tahunFull)->lockForUpdate()->max('no_urut');        
 
         $next = $max ? $max + 1 : 1;
+        
 
         if ($urut) {
             $next = $urut;
@@ -1554,6 +1616,7 @@ class FakturPenjualanController extends Controller
                 'ongkir' => 0,
                 'keterangan' => $request->keterangan,
                 'ppn' => $request->ppn,
+                'status_exp' => 1
             ]);
 
             $this->updateGrandtotal($request->faktur_id);
@@ -1630,5 +1693,221 @@ class FakturPenjualanController extends Controller
                 'ongkir' => $fakturpenjualan->ongkir ?? 0,
             ]
         ]);
+    }
+
+
+    // ========================= UNTUK SETTING FAKTUR PENJUALAN EXPIRED =========================
+    public function setExpired ($id)
+    {
+        $title = 'Faktur Penjualan Expired';
+        $detailexp = FakturPenjualanDetail::where('faktur_penjualan_id', $id)->get();      
+
+        return view('penjualan.fakturpenjualan.expired.inputexp', compact('title', 'detailexp'));
+    }
+
+    public function setDaftarKirim ($id)
+    {
+        $title = 'Daftar Expired Faktur Penjualan';
+        $fakturdet = FakturPenjualanDetail::with('products','fakturpenjualan')->where('id', $id)->first();
+
+        return view('penjualan.fakturpenjualan.expired.setexp', compact('title', 'fakturdet'));
+    }
+
+    public function daftarproduk (Request $request)
+    {
+       $stok = StokExpDetail::where('product_id', $request->product_id)
+                              ->where('id_sj_detail', $request->pengirimandet)
+                              ->with('stockExp');
+                            //   ->where('qty_sisa', '>', '0');
+
+        return Datatables::of($stok)
+            ->addIndexColumn()
+            ->editColumn('tanggal', function ($pb) {
+                return Carbon::parse($pb->tanggal)->format('d-m-Y');
+            })
+            ->editColumn('qty', function ($pb) {
+                return $pb->qty * -1;
+            })
+            ->editColumn('lot', function ($pb) {
+                return $pb->stockExp->lot;
+            })
+            ->editColumn('status', function ($pb) {
+                if (count($pb->fakturDetExpired) > 0) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            })
+            ->addColumn('action', function ($pb) {
+                return $pb->id;
+            })
+            ->make(true);
+    }
+
+    public function daftarprodukkirim (Request $request)
+    {
+       $stok = FakturPenjualanDetailExpired::where('faktur_penjualan_detail_id', $request->fakturdet);
+        return Datatables::of($stok)
+            ->addIndexColumn()
+            ->editColumn('tanggal', function ($pb) {
+                return Carbon::parse($pb->tanggal)->format('d-m-Y');
+            })
+            ->editColumn('qty', function ($pb) {
+                return $pb->qty;
+            })
+            ->editColumn('lot', function ($pb) {
+                return $pb->lot;
+            })            
+            ->addColumn('action', function ($pb) {
+                $id = $pb->id;
+                return $id;
+            })
+            ->make(true);
+    }
+
+
+    public function formbarang (Request $request)
+    {
+       $stok = StokExpDetail::where('id', $request->id)->with('stockExp')->first();
+
+       return view('penjualan.fakturpenjualan.modal.formbarang', compact('stok'));
+    }
+
+    public function  submitbarang(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $qty = $request->qty;
+            if ($qty < 1) {
+                DB::rollBack();
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Qty tidak boleh 0'
+                ], 422);
+            }            
+
+            $fakturdet = FakturPenjualanDetail::where('id', $request->fakturdet)->first();
+            // $stokdet = StokExpDetail::where('id_sj_detail', $request->pengirimandet)->sum('qty') * -1;
+            $stok = StokExpDetail::with('stockExp')->where('id', $request->stok_id)->first();
+            
+            if ($qty > $fakturdet->qty) {  
+                DB::rollBack();
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Qty tidak boleh melebihi stok faktur '
+                ], 422);
+            }
+
+            // cek qty kirim jika beda satuan 
+            if ($fakturdet->beda_satuan == 'on') {
+                $qty = $qty * $fakturdet->qty_konversi;
+            }
+
+            if ($stok->qty_sisa < $qty) {
+                DB::rollBack();
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Qty tidak boleh melebihi stok expired'
+                ], 422);
+            }
+
+            // $total = $stokdet + $qty;        
+            $stokbaru = $stok->qty_sisa - $qty; 
+            $stok->update([
+                'qty_sisa' => $stokbaru
+            ]);
+
+            //insert detail
+            FakturPenjualanDetailExpired::create([
+                'faktur_penjualan_detail_id' => $request->fakturdet,
+                'stokdet_exp_id' => $request->stok_id,
+                'product_id' => $stok->product_id,
+                'tanggal_exp' => Carbon::parse($stok->stockExp->tanggal)->format('Y-m-d'),
+                'lot' => $stok->stockExp->lot,
+                'qty' => $qty, 
+            ]);
+
+            // ubah status
+            $this->updateStatuData($fakturdet->id, $fakturdet->faktur_penjualan_id);
+
+
+            DB::commit();
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Data Berhasil Disimpan'
+            ]);
+        } catch (Exception $th) {
+            DB::rollBack();
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Terjadi kesalahan: ' . $th->getMessage()
+            ], 500);
+        }
+    }
+
+     public function updateStatuData($idfaktur, $faktur)
+    {        
+        $fakturdet = FakturPenjualanDetail::where('id', $idfaktur)->first();
+        $stokdet = $fakturdet->qty;
+        if ($fakturdet->beda_satuan == 'on') {
+            $stokdet = $fakturdet->qty_konversi * $fakturdet->qty;
+        }
+
+        $stokexp = FakturPenjualanDetailExpired::where('faktur_penjualan_detail_id', $idfaktur)->sum('qty');
+        $statusexp = 0;    
+
+        if ($stokexp == $stokdet) {        
+            $statusexp = 1;
+        }
+
+        $fakturdet->update([
+            'status_exp' => $statusexp
+        ]);
+
+        $fakturdetexp = FakturPenjualanDetail::where('faktur_penjualan_id', $faktur)->where('status_exp', 0)->first();
+        
+        if ($fakturdetexp) {
+            FakturPenjualan::where('id', $faktur)->update([                
+                'status_exp' => 0
+            ]);
+        } else {
+            FakturPenjualan::where('id', $faktur)->update([                
+                'status_exp' => 1
+            ]);
+        }
+    }
+
+    public function hapusbarang (Request $request)
+    {        
+       DB::beginTransaction();
+        try {
+            $fakturdetexp = FakturPenjualanDetailExpired::where('id', $request->id)->first();            
+            $stokdet = StokExpDetail::where('id', $fakturdetexp->stokdet_exp_id)->first();            
+            $qtytot = $stokdet->qty_sisa + $fakturdetexp->qty;
+            $stokdet->update([
+                'qty_sisa' => $qtytot
+            ]);
+
+            // ubah status exp di faktur penjualan detail
+            $fakturdet = FakturPenjualanDetail::where('id', $fakturdetexp->faktur_penjualan_detail_id)->first();
+            $fakturdet->update([
+                'status_exp' => 0
+            ]);
+
+            $fakturdetexp->delete();
+
+            $this->updateStatuData($fakturdet->id, $fakturdet->faktur_penjualan_id);
+            DB::commit();
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Data Berhasil Disimpan'
+            ]);
+        } catch (Exception $th) {
+            DB::rollBack();
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Terjadi kesalahan: ' . $th->getMessage()
+            ], 500);
+        }
     }
 }

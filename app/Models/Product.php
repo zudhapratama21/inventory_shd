@@ -118,4 +118,9 @@ class Product extends Model
     {
         return $this->hasMany(FakturPenjualanDetail::class, 'product_id');
     }
+
+    public function fakturpenjualandetailexpired()
+    {
+        return $this->hasMany(FakturPenjualanDetailExpired::class, 'product_id');
+    }
 }

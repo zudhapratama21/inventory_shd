@@ -621,10 +621,7 @@
                             window.location.href = "{{ route('fakturpenjualan.index') }}";
                         }, 1000); // kasih delay biar toast sempat muncul
 
-                    },
-                    complete: function() {
-                        KTApp.unblockPage();
-                    },
+                    },                   
                     error: function(xhr) {
                         const response = JSON.parse(xhr.responseText);
                         if (xhr.status === 500 || xhr.status === 422) {

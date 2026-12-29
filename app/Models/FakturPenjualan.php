@@ -38,7 +38,8 @@ class FakturPenjualan extends Model
         'tanggal_diterima',
         'status_diterima',
         'foto_bukti',
-        'no_resi',        
+        'no_resi', 
+        'status_exp'       
     ];    
 
     public function customers()

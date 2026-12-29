@@ -319,10 +319,7 @@
                     },
                     beforeSend: function() {
                         KTApp.blockPage();
-                    },
-                    complete: function() {
-                        KTApp.unblock();
-                    },
+                    },                   
                     data: {
                         "customer": customer,
                         "tanggal": tanggal,
