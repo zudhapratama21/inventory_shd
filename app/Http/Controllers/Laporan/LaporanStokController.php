@@ -148,11 +148,9 @@ class LaporanStokController extends Controller
 
     public function formexp(Request $request)
     {
-        if ($request->status == 1) {
-            $stok = StokExp::with('products')->where('id', '=', $request->id)->first();
-        } else {
-            $stok = HargaNonExpired::with('product')->where('id', '=', $request->id)->first();
-        }
+        
+        $stok = StokExp::with('products')->where('id', '=', $request->id)->first();
+        
         return view('laporan.stok.modal.formexp', compact('stok'));
     }
 

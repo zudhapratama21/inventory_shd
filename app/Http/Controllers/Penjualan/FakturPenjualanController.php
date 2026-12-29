@@ -1223,14 +1223,7 @@ class FakturPenjualanController extends Controller
                     'diskon_rp' => $item['diskon_rp'],
                 ]);
 
-                // pertama cek dlu apakah product exp atau non exp
-                $product = Product::where('id', $item['product_id'])->first();
-                if ($product->status_exp == 0) {
-                    // kalau non exp maka status_exp langsung 1
-                    $status_exp = 1;
-                } else {
-                    // kalau exp maka cek dlu apakah qty nya sama dengan yang ada di surat jalan atau tidak 
-                    if ($pbdetail) {                        
+                if ($pbdetail) {                        
                         if ($pbdetail->qty == $item['qty']) {
                             $status_exp = 1;
                             // kalau qty sama di surat jalan maka status_exp 1 dan stock exp detail akan langsung input ke faktur penjualan expired 
@@ -1244,12 +1237,17 @@ class FakturPenjualanController extends Controller
                                     'lot' => $key->stockExp->lot,
                                     'qty' => $key->qty * -1,    
                                 ]);
+
+                                $key->update([
+                                    'qty_sisa' => 0
+                                ]);
                             }
                         } else {
                             $status_exp = 0;
                         }                        
-                    }                
-                }       
+                    }else{
+                        $status_exp = 1;
+                    }
                 
                 FakturPenjualanDetail::where('id', $fakturdet)->update([
                     'status_exp' => $status_exp
@@ -1717,8 +1715,8 @@ class FakturPenjualanController extends Controller
     {
        $stok = StokExpDetail::where('product_id', $request->product_id)
                               ->where('id_sj_detail', $request->pengirimandet)
-                              ->with('stockExp');
-                            //   ->where('qty_sisa', '>', '0');
+                              ->with('stockExp')
+                              ->where('qty_sisa', '>', '0');
 
         return Datatables::of($stok)
             ->addIndexColumn()
@@ -1726,18 +1724,11 @@ class FakturPenjualanController extends Controller
                 return Carbon::parse($pb->tanggal)->format('d-m-Y');
             })
             ->editColumn('qty', function ($pb) {
-                return $pb->qty * -1;
+                return $pb->qty_sisa;
             })
             ->editColumn('lot', function ($pb) {
                 return $pb->stockExp->lot;
-            })
-            ->editColumn('status', function ($pb) {
-                if (count($pb->fakturDetExpired) > 0) {
-                    return 1;
-                } else {
-                    return 0;
-                }
-            })
+            })           
             ->addColumn('action', function ($pb) {
                 return $pb->id;
             })

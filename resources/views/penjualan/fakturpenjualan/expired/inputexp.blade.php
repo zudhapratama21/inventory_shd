@@ -106,7 +106,7 @@
                                                 <td>
                                                     <div style="text-align:center;">
                                                         <div class="d-flex flex-nowrap">
-                                                            @if ($item->products->status_exp == 1 && $item->pengiriman_barang_detail_id !== null)                                                                                                                              
+                                                            @if ($item->pengiriman_barang_detail_id !== null)                                                                                                                              
                                                                 <a href="{{ route('fakturpenjualan.setdaftarkirim', ['id' => $item->id]) }}"
                                                                     class="btn btn-outline-primary btn-sm">
                                                                     <i class="flaticon2-check-mark"></i> Pilih

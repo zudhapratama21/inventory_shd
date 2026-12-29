@@ -124,8 +124,7 @@
                                         <tr>
                                             <th>Tanggal</th>
                                             <th>Lot</th>
-                                            <th>Qty</th>
-                                            <th>Status</th>
+                                            <th>Qty</th>                                            
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -252,18 +251,7 @@
                         data: 'qty',
                         searchable: false,
                         name: 'qty'
-                    },
-                    {
-                        data: 'status',
-                        searchable: false,
-                        render: function(data) {
-                            if (data == 1) {
-                                return '<span class="badge badge-success badge-sm">Sudah Dipilih</span>'
-                            } else {
-                                return '<span class="badge badge-info badge-sm">Belum Dipilih</span>'
-                            }
-                        }
-                    },
+                    },                    
                     {
                         data: 'action',
                         render: function(data) {

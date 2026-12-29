@@ -20,7 +20,7 @@
                         </div>
                         <div class="form-group">
                             <label for="">Qty Stok</label> 
-                            <input type="text" value="{{$stok->qty * -1}}" class="form-control" readonly disabled>
+                            <input type="text" value="{{$stok->qty_sisa}}" class="form-control" readonly disabled>
                         </div>
 
                         <div class="form-group">

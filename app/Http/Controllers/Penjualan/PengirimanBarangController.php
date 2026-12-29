@@ -278,12 +278,7 @@ class PengirimanBarangController extends Controller
 
             $status_exp = 0;
             foreach ($items as $item) {
-                $product = Product::where('id', $item['product_id'])->select('status_exp', 'stok')->first();
-                if ($product->status_exp == 0) {
-                    $status_exp = 1;
-                }else{
-                    $status_exp = 0;
-                }
+                $product = Product::where('id', $item['product_id'])->select('status_exp', 'stok')->first();               
 
                 PengirimanBarangDetail::create([
                     'tanggal' => $tanggal,
@@ -296,7 +291,7 @@ class PengirimanBarangController extends Controller
                     'satuan_konversi' => $item['satuan_konversi'] ?? null,
                     'qty_konversi'      => $item['qty_konversi'] ?? 0,
                     'keterangan'      => $item['keterangan'] ?? 0,
-                    'status_exp'      => $status_exp
+                    'status_exp'      => 0
                 ]);
                 $qty = $item['qty'];
                 $ket = '-';
