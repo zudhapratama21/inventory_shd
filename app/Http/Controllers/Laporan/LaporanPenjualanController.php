@@ -183,8 +183,7 @@ class LaporanPenjualanController extends Controller
                     ->join('komoditas as km','fp.komoditas_id','=','km.id')
                     ->join('customers as cs','fp.customer_id','=','cs.id')
                     ->join('customer_categories as cc','cs.kategori_id','=','cc.id')
-                    ->join('products as p','p.id','=','fpb.product_id')
-                    ->join('merks as m','p.merk_id','=','m.id')
+                    ->join('products as p','p.id','=','fpb.product_id')                    
                     ->join('users as u','fp.created_by','=','u.id'); 
         
         dd($penjualan->get());
