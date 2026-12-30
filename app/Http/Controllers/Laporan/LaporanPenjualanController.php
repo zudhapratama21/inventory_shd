@@ -171,7 +171,7 @@ class LaporanPenjualanController extends Controller
 
     public function filterDataPenjualanDetail(Request $request)
     {
-        // dd($request->all());
+        
         $title = 'Laporan Penjualan';
         $data = $request->all();        
         $tgl1 = Carbon::parse($data['tgl1'])->format('Y-m-d');
@@ -184,14 +184,12 @@ class LaporanPenjualanController extends Controller
                     ->join('customers as cs','fp.customer_id','=','cs.id')
                     ->join('customer_categories as cc','cs.kategori_id','=','cc.id')
                     ->join('products as p','p.id','=','fpb.product_id')                    
-                    ->join('users as u','fp.created_by','=','u.id'); 
-        
-        dd($penjualan->get());
+                    ->join('users as u','fp.created_by','=','u.id');             
                                                       
         if ($data['tgl1']) {   
             if (!$data['tgl2']) {
                 $tanggalFilter=$penjualan->where('fp.tanggal','>=',$tgl1);
-                                
+                                                
             }else{
                 $tanggalFilter=$penjualan->where('fp.tanggal','>=',$tgl1)
                                 ->where('fp.tanggal','<=',$tgl2);
@@ -207,35 +205,35 @@ class LaporanPenjualanController extends Controller
             $tanggalFilter = $penjualan;
         }
 
-        // if ($data['customer'] == 'all') {     
-        //     $customerfilter = $tanggalFilter;                                  
-        // }else{
-        //     $customerfilter = $tanggalFilter->where('fp.customer_id','=',$data['customer']);     
-        // }
+        if ($data['customer'] == 'all') {     
+            $customerfilter = $tanggalFilter;                                  
+        }else{
+            $customerfilter = $tanggalFilter->where('fp.customer_id','=',$data['customer']);     
+        }
 
-        // if ($data['sales'] == 'all') {
-        //     $salesfilter = $customerfilter;                                          
-        // }else{
-        //     $salesfilter = $customerfilter->where('fp.sales_id','=',$data['sales']);                
-        // }
+        if ($data['sales'] == 'all') {
+            $salesfilter = $customerfilter;                                          
+        }else{
+            $salesfilter = $customerfilter->where('fp.sales_id','=',$data['sales']);                
+        }
 
-        // if ($data['kategori_pesanan'] !== 'all') {
-        //     $salesfilter->where('fp.kategoripesanan_id',$data['kategori_pesanan']);               
-        // }
+        if ($data['kategori_pesanan'] !== 'all') {
+            $salesfilter->where('fp.kategoripesanan_id',$data['kategori_pesanan']);               
+        }
 
-        // if ($data['kategori_customer'] !== 'all') {
-        //     $salesfilter->where('cs.kategori_id',$data['kategori_customer']);               
-        // }
+        if ($data['kategori_customer'] !== 'all') {
+            $salesfilter->where('cs.kategori_id',$data['kategori_customer']);               
+        }
 
-        // if ($data['komoditas'] !== 'all') {
-        //     $salesfilter->where('fp.komoditas_id',$data['komoditas']);
-        // }
+        if ($data['komoditas'] !== 'all') {
+            $salesfilter->where('fp.komoditas_id',$data['komoditas']);
+        }
 
-        // if ($data['produk'] == 'all') {
-        //     $produkfilter = $salesfilter;            
-        // } else {
-        //     $produkfilter = $salesfilter->where('p.id','=',$data['produk']);
-        // }
+        if ($data['produk'] == 'all') {
+            $produkfilter = $salesfilter;            
+        } else {
+            $produkfilter = $salesfilter->where('p.id','=',$data['produk']);
+        }
         
 
         // if ($data['merk'] == 'all') {
@@ -245,12 +243,12 @@ class LaporanPenjualanController extends Controller
         // }
 
     
-        $filter = $tanggalFilter->orderBy('fp.tanggal','desc')->select('fp.*','fpb.qty as qty_det','fpb.satuan as satuan_det','fpb.hargajual as hargajual_det'
+        $filter = $produkfilter->orderBy('fp.tanggal','desc')->select('fp.*','fpb.qty as qty_det','fpb.satuan as satuan_det','fpb.hargajual as hargajual_det'
                                         ,'fpb.diskon_persen as dikson_persen_det','fpb.diskon_rp as diskon_rp_det','fpb.subtotal as subtotal_det'
                                         ,'fpb.total as total_det','fpb.total_diskon as total_diskon_det','fpb.keterangan as keterangan_det'                                       
                                         ,'s.nama as nama_sales','u.name as nama_pembuat'
                                         ,'cs.nama as nama_customer','p.nama as nama_produk'
-                                        ,'m.nama as nama_merk','p.kode as kode_produk'
+                                        ,'p.kode as kode_produk'
                                         ,'km.nama as nama_komoditas','kp.nama as nama_kategori_pesanan','cc.nama as nama_category_customer'
                                         )->get();                                        
 
