@@ -17,8 +17,7 @@
             <th>Materai </th>
             <th>Grand Total </th>
             <th>Nama Produk</th>
-            <th>Kode Produk</th>
-            <th>Merk</th>
+            <th>Kode Produk</th>            
             <th>Satuan</th>            
             <th>Qty</th>          
             <th>Harga Jual</th>  
@@ -55,8 +54,7 @@
                 <td>{{ $item->materai }}</td>
                 <td>{{ $item->grandtotal }}</td>
                 <td>{{ $item->nama_produk }}</td>
-                <td>{{ $item->kode_produk }}</td>
-                <td>{{ $item->nama_merk }}</td>
+                <td>{{ $item->kode_produk }}</td>                
                 <td>{{ $item->satuan_det }}</td>                
                 <td>{{ $item->qty_det }}</td>      
                 <td>{{ $item->hargajual_det }}</td>                          

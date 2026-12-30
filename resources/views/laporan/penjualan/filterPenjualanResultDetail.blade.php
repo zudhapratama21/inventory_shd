@@ -33,8 +33,7 @@
                     <input type="hidden" name="tgl2" value="{{ $form['tgl2'] }}">
                     <input type="hidden" name="customer" value="{{ $form['customer'] }}">
                     <input type="hidden" name="sales" value="{{ $form['sales'] }}">
-                    <input type="hidden" name="produk" value="{{ $form['produk'] }}">
-                    <input type="hidden" name="merk" value="{{ $form['merk'] }}">
+                    <input type="hidden" name="produk" value="{{ $form['produk'] }}">                    
                     <input type="hidden" name="kategori_pesanan" value="{{ $form['kategori_pesanan'] }}">
                     <input type="hidden" name="komoditas" value="{{ $form['komoditas'] }}">
                     <input type="hidden" name="kategori_customer" value="{{ $form['kategori_customer'] }}">

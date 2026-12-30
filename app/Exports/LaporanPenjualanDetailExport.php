@@ -36,8 +36,7 @@ class LaporanPenjualanDetailExport implements FromView
                     ->join('komoditas as km','fp.komoditas_id','=','km.id')
                     ->join('customers as cs','fp.customer_id','=','cs.id')
                     ->join('customer_categories as cc','cs.kategori_id','=','cc.id')
-                    ->join('products as p','p.id','=','fpb.product_id')
-                    ->join('merks as m','p.merk_id','=','m.id')                    
+                    ->join('products as p','p.id','=','fpb.product_id')                                    
                     ->where('fp.deleted_at',null);
                     
                         
@@ -54,7 +53,7 @@ class LaporanPenjualanDetailExport implements FromView
                         $tanggalFilter=$penjualan->where('fp.tanggal','<=',$tgl2);
                     }else{
                         $tanggalFilter=$penjualan->where('fp.tanggal','>=',$tgl1)
-                                        ->where('fp.tanggal_top','<=',$tgl2);
+                                        ->where('fp.tanggal','<=',$tgl2);
                     }
                 }else{
                     $tanggalFilter = $penjualan;
@@ -89,16 +88,9 @@ class LaporanPenjualanDetailExport implements FromView
                     $produkfilter = $salesfilter;            
                 } else {
                     $produkfilter = $salesfilter->where('p.id','=',$this->data['produk']);
-                }
+                }             
 
-
-                if ($this->data['merk'] == 'all') {
-                       $merkfilter  = $produkfilter;
-                } else {
-                       $merkfilter  = $produkfilter->where('m.id','=',$this->data['merk']);
-                }
-
-                $filter = $merkfilter
+                $filter = $produkfilter
                 ->orderBy('fp.tanggal','desc')
                 ->orderBy('fpb.id','asc')
                 ->orderBy('fp.kode','desc')                
@@ -107,7 +99,7 @@ class LaporanPenjualanDetailExport implements FromView
                 ,'fpb.total as total_det','fpb.total_diskon as total_diskon_det','fpb.keterangan as keterangan_det'                
                 ,'s.nama as nama_sales','u.name as nama_pembuat'
                 ,'cs.nama as nama_customer','p.nama as nama_produk'
-                ,'m.nama as nama_merk','p.kode as kode_produk'
+                ,'p.kode as kode_produk'
                 ,'km.nama as nama_komoditas','kp.nama as nama_kategori_pesanan','cc.nama as nama_kategori_customer'
                 )->get();
                        
