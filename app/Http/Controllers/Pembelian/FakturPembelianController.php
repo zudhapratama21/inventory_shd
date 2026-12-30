@@ -47,15 +47,15 @@ class FakturPembelianController extends Controller
                 ->addColumn('supplier', function (FakturPembelian $pb) {
                     return $pb->suppliers->nama;
                 })
-                ->addColumn('kode_po', function (FakturPembelian $pb) {
-                    return $pb->po->kode;
-                })
+                // ->addColumn('kode_po', function (FakturPembelian $pb) {
+                //     return $pb->po->kode;
+                // })
                 ->addColumn('no_so', function (FakturPembelian $pb) {
                     return $pb->po->no_so;
                 })
-                ->addColumn('kode_pb', function (FakturPembelian $pb) {
-                    return $pb->pb->kode;
-                })
+                // ->addColumn('kode_pb', function (FakturPembelian $pb) {
+                //     return $pb->pb->kode;
+                // })
                 ->addColumn('status', function (FakturPembelian $pb) {
                     return $pb->StatusFB->nama;
                 })
