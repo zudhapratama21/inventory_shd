@@ -126,10 +126,10 @@
                 ajax: "{{ route('fakturpembelian.index') }}",
                 columns: [
                     //   {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-                    {
-                        data: 'kode',
-                        name: 'kode'
-                    },
+                    // {
+                    //     data: 'kode',
+                    //     name: 'kode'
+                    // },
                     // {
                     //     data: 'kode_pb',
                     //     name: 'pb.kode'
