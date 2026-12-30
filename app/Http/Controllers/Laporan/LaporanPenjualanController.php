@@ -206,35 +206,35 @@ class LaporanPenjualanController extends Controller
             $tanggalFilter = $penjualan;
         }
 
-        if ($data['customer'] == 'all') {     
-            $customerfilter = $tanggalFilter;                                  
-        }else{
-            $customerfilter = $tanggalFilter->where('fp.customer_id','=',$data['customer']);     
-        }
+        // if ($data['customer'] == 'all') {     
+        //     $customerfilter = $tanggalFilter;                                  
+        // }else{
+        //     $customerfilter = $tanggalFilter->where('fp.customer_id','=',$data['customer']);     
+        // }
 
-        if ($data['sales'] == 'all') {
-            $salesfilter = $customerfilter;                                          
-        }else{
-            $salesfilter = $customerfilter->where('fp.sales_id','=',$data['sales']);                
-        }
+        // if ($data['sales'] == 'all') {
+        //     $salesfilter = $customerfilter;                                          
+        // }else{
+        //     $salesfilter = $customerfilter->where('fp.sales_id','=',$data['sales']);                
+        // }
 
-        if ($data['kategori_pesanan'] !== 'all') {
-            $salesfilter->where('fp.kategoripesanan_id',$data['kategori_pesanan']);               
-        }
+        // if ($data['kategori_pesanan'] !== 'all') {
+        //     $salesfilter->where('fp.kategoripesanan_id',$data['kategori_pesanan']);               
+        // }
 
-        if ($data['kategori_customer'] !== 'all') {
-            $salesfilter->where('cs.kategori_id',$data['kategori_customer']);               
-        }
+        // if ($data['kategori_customer'] !== 'all') {
+        //     $salesfilter->where('cs.kategori_id',$data['kategori_customer']);               
+        // }
 
-        if ($data['komoditas'] !== 'all') {
-            $salesfilter->where('fp.komoditas_id',$data['komoditas']);
-        }
+        // if ($data['komoditas'] !== 'all') {
+        //     $salesfilter->where('fp.komoditas_id',$data['komoditas']);
+        // }
 
-        if ($data['produk'] == 'all') {
-            $produkfilter = $salesfilter;            
-        } else {
-            $produkfilter = $salesfilter->where('p.id','=',$data['produk']);
-        }
+        // if ($data['produk'] == 'all') {
+        //     $produkfilter = $salesfilter;            
+        // } else {
+        //     $produkfilter = $salesfilter->where('p.id','=',$data['produk']);
+        // }
         
 
         // if ($data['merk'] == 'all') {
@@ -244,7 +244,7 @@ class LaporanPenjualanController extends Controller
         // }
 
     
-        $filter = $produkfilter->orderBy('fp.tanggal','desc')->select('fp.*','fpb.qty as qty_det','fpb.satuan as satuan_det','fpb.hargajual as hargajual_det'
+        $filter = $tanggalFilter->orderBy('fp.tanggal','desc')->select('fp.*','fpb.qty as qty_det','fpb.satuan as satuan_det','fpb.hargajual as hargajual_det'
                                         ,'fpb.diskon_persen as dikson_persen_det','fpb.diskon_rp as diskon_rp_det','fpb.subtotal as subtotal_det'
                                         ,'fpb.total as total_det','fpb.total_diskon as total_diskon_det','fpb.keterangan as keterangan_det'                                       
                                         ,'s.nama as nama_sales','u.name as nama_pembuat'
