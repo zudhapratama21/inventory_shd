@@ -81,9 +81,9 @@
                                     <thead class="datatable-head">
                                         <tr>
                                             <th>Kode</th>
-                                            <th>No. Penerimaan</th>
+                                            {{-- <th>No. Penerimaan</th>
                                             <th>Tanggal</th>                                            
-                                            <th>No Perusahaan</th>
+                                            <th>No Perusahaan</th> --}}
                                             <th>No Faktur Supplier</th>
                                             <th>Supplier</th>
                                             <th style="width: 15%">Action</th>
@@ -130,18 +130,18 @@
                         data: 'kode',
                         name: 'kode'
                     },
-                    {
-                        data: 'kode_pb',
-                        name: 'pb.kode'
-                    },
-                    {
-                        data: 'tanggal',
-                        name: 'tanggal'
-                    },                   
-                    {
-                        data: 'no_so',
-                        name: 'po.no_so'
-                    },
+                    // {
+                    //     data: 'kode_pb',
+                    //     name: 'pb.kode'
+                    // },
+                    // {
+                    //     data: 'tanggal',
+                    //     name: 'tanggal'
+                    // },                   
+                    // {
+                    //     data: 'no_so',
+                    //     name: 'po.no_so'
+                    // },
                     {
                         data: 'no_faktur_supplier',
                         name: 'no_faktur_supplier'
