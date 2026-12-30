@@ -244,9 +244,7 @@ class HomeController extends Controller
         $results = DB::table('faktur_penjualans as fp')
             ->join('faktur_penjualan_details as fdp', 'fdp.faktur_penjualan_id', '=', 'fp.id')
             ->join('customers as c', 'fp.customer_id', '=', 'c.id')
-            ->join('products as p', 'fdp.product_id', '=', 'p.id')
-            ->join('merks as m', 'm.id', '=', 'p.merk_id')
-            ->join('suppliers as s', 's.id', '=', 'm.supplier_id')
+            ->join('products as p', 'fdp.product_id', '=', 'p.id')            
             ->where('fp.deleted_at', '=', null)
             ->where('fdp.product_id', $request->product_id);
 
@@ -398,9 +396,7 @@ class HomeController extends Controller
     {
         $results = DB::table('faktur_penjualans as fp')
             ->join('faktur_penjualan_details as fdp', 'fdp.faktur_penjualan_id', '=', 'fp.id')
-            ->join('products as p', 'fdp.product_id', '=', 'p.id')
-            ->join('merks as m', 'm.id', '=', 'p.merk_id')
-            ->join('suppliers as s', 's.id', '=', 'm.supplier_id')
+            ->join('products as p', 'fdp.product_id', '=', 'p.id')            
             ->where('fp.deleted_at', '=', null)
             ->orderBy('fp.tanggal');
 
@@ -435,8 +431,7 @@ class HomeController extends Controller
             ->select(
                 'p.nama',
                 'p.id',
-                'p.kode',
-                'm.nama as nama_merk',
+                'p.kode',                
                 DB::raw("DATE_FORMAT(fp.tanggal, '%m') as tanggal_penjualan"),
                 DB::raw("DATE_FORMAT(fp.tanggal, '%Y') as tahun_penjualan"),
                 DB::raw("sum(fdp.total) as total_penjualan"),

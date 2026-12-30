@@ -504,11 +504,7 @@
                     {
                         data: 'nama',
                         name: 'nama'
-                    },
-                    {
-                        data: 'nama_merk',
-                        name: 'nama_merk'
-                    },                   
+                    },                                    
                     {
                         data: 'total',
                         name: 'total'

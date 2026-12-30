@@ -14,8 +14,7 @@
                     <table class="table yajra-datatabletopproduct collapsed ">
                         <thead class="datatable-head">
                             <tr>                                
-                                <th>Nama Produk</th>    
-                                <th>Merk</th>                                
+                                <th>Nama Produk</th>                                                             
                                 <th>Total Penjualan</th>
                             </tr>
                         </thead>
