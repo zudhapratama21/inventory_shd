@@ -185,7 +185,9 @@ class LaporanPenjualanController extends Controller
                     ->join('customer_categories as cc','cs.kategori_id','=','cc.id')
                     ->join('products as p','p.id','=','fpb.product_id')
                     ->join('merks as m','p.merk_id','=','m.id')
-                    ->join('users as u','fp.created_by','=','u.id');                  
+                    ->join('users as u','fp.created_by','=','u.id'); 
+        
+        dd($penjualan->get());
                                                       
         if ($data['tgl1']) {   
             if (!$data['tgl2']) {
