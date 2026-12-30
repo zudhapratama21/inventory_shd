@@ -62,8 +62,7 @@
                                     <input type="hidden" name="tgl1" value="{{$form['tgl1']}}"> 
                                     <input type="hidden" name="tgl2" value="{{$form['tgl2']}}"> 
                                     <input type="hidden" name="supplier" value="{{$form['supplier']}}"> 
-                                    <input type="hidden" name="produk" value="{{$form['produk']}}"> 
-                                    <input type="hidden" name="merk" value="{{$form['merk']}}">                                     
+                                    <input type="hidden" name="produk" value="{{$form['produk']}}">                                                                       
 
                                     <button type="submit" class="btn btn-primary btn-sm">
                                         <span class="svg-icon svg-icon-default svg-icon-1x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo2\dist/../src/media/svg/icons\Files\Import.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">

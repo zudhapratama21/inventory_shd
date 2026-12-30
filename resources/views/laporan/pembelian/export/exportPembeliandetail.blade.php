@@ -10,8 +10,7 @@
             <th>No Faktur Supplier</th>   
             <th>Supplier</th>   
             <th>Nama Produk</th>  
-            <th>Kode Produk</th>    
-            <th>Merk</th>                                                                  
+            <th>Kode Produk</th>                                                                               
             <th>Qty Produk</th>     
             <th>Satuan</th>                                                                          
             <th>Diskon Rupiah</th>
@@ -45,13 +44,12 @@
                 <td>{{ date('d/m/Y', strtotime($item->tanggal)) }}</td>
                 <td>{{$item->kode}}</td>
                 <td>{{$item->kode_SP}}</td>
-                <td>{{$item->kode_SJ}}</td>   
+                <td>{{$item->kode_SJ}}</td>
                 <td>{{$item->no_pesanan}}</td>   
                 <td>'{{Str::ucfirst($item->no_faktur_supplier)}}</td>    
                 <td>{{$item->nama_supplier}}</td>
                 <td>{{$item->nama_produk}}</td>
-                <td>{{$item->kode_produk}}</td>
-                <td>{{$item->nama_merk}}</td>
+                <td>{{$item->kode_produk}}</td>                
                 <td>{{$item->qty_produk}}</td>
                 <td>{{$item->satuan_produk}}</td>
                 <td>{{$item->diskon_rupiah}}</td>

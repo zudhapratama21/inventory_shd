@@ -66,16 +66,9 @@ class LaporanPembelianDetailExport implements FromView
                         $produkfilter = $customerfilter ->join('products as p','p.id','=','fpb.product_id')
                                                      ->where('p.id','=',$this->data['produk']);
                     }
-                    
-            
-                    if ($this->data['merk'] == 'all') {
-                        $merkfilter  = $produkfilter->join('merks as m','p.merk_id','=','m.id');
-                    } else {
-                        $merkfilter  = $produkfilter->join('merks as m','p.merk_id','=','m.id')
-                                        ->where('m.id','=',$this->data['merk']);
-                    }
+                                                   
 
-        $filter = $merkfilter->orderBy('fp.tanggal','desc')->select('fp.*','pb.kode as kode_SJ'
+        $filter = $produkfilter->orderBy('fp.tanggal','desc')->select('fp.*','pb.kode as kode_SJ'
                                         ,'pp.kode as kode_SP'
                                         ,'pp.no_so as no_pesanan'
                                         ,'s.nama as nama_supplier'
@@ -85,8 +78,7 @@ class LaporanPembelianDetailExport implements FromView
                                         'fpb.diskon_rp as diskon_rp_produk','fpb.subtotal as subtotal_produk',
                                         'fpb.total_diskon as total_diskon_produk',
                                         'fpb.total as total_produk','fpb.ongkir as ongkir_produk',
-                                        'fpb.keterangan as keterangan_produk','p.nama as nama_produk', 'p.kode as kode_produk',
-                                        'm.nama as nama_merk'
+                                        'fpb.keterangan as keterangan_produk','p.nama as nama_produk', 'p.kode as kode_produk',                                        
                                         )->get();            
                             
         return view('laporan.pembelian.export.exportPembeliandetail',[
