@@ -171,7 +171,7 @@ class LaporanPenjualanController extends Controller
 
     public function filterDataPenjualanDetail(Request $request)
     {
-        // dd($request->all());
+        dd($request->all());
         $title = 'Laporan Penjualan';
         $data = $request->all();        
         $tgl1 = Carbon::parse($data['tgl1'])->format('Y-m-d');
