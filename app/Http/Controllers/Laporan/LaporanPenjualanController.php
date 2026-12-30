@@ -185,9 +185,9 @@ class LaporanPenjualanController extends Controller
                     ->join('customer_categories as cc','cs.kategori_id','=','cc.id')
                     ->join('products as p','p.id','=','fpb.product_id')
                     ->join('merks as m','p.merk_id','=','m.id')
-                    ->join('users as u','fp.created_by','=','u.id');                    
+                    ->join('users as u','fp.created_by','=','u.id');                  
                                                       
-        if ($data['tgl1']) {            
+        if ($data['tgl1']) {   
             if (!$data['tgl2']) {
                 $tanggalFilter=$penjualan->where('fp.tanggal','>=',$tgl1);
                                 
@@ -206,7 +206,7 @@ class LaporanPenjualanController extends Controller
             $tanggalFilter = $penjualan;
         }
 
-        if ($data['customer'] == 'all') {            
+        if ($data['customer'] == 'all') {     
             $customerfilter = $tanggalFilter;                                  
         }else{
             $customerfilter = $tanggalFilter->where('fp.customer_id','=',$data['customer']);     
@@ -229,6 +229,7 @@ class LaporanPenjualanController extends Controller
         if ($data['komoditas'] !== 'all') {
             $salesfilter->where('fp.komoditas_id',$data['komoditas']);
         }
+
         if ($data['produk'] == 'all') {
             $produkfilter = $salesfilter;            
         } else {
@@ -236,14 +237,14 @@ class LaporanPenjualanController extends Controller
         }
         
 
-        if ($data['merk'] == 'all') {
-            $merkfilter  = $produkfilter;
-        } else {
-            $merkfilter  = $produkfilter->where('m.id','=',$data['merk']);
-        }
+        // if ($data['merk'] == 'all') {
+        //     $merkfilter  = $produkfilter;
+        // } else {
+        //     $merkfilter  = $produkfilter->where('m.id','=',$data['merk']);
+        // }
 
     
-        $filter = $merkfilter->orderBy('fp.tanggal','desc')->select('fp.*','fpb.qty as qty_det','fpb.satuan as satuan_det','fpb.hargajual as hargajual_det'
+        $filter = $produkfilter->orderBy('fp.tanggal','desc')->select('fp.*','fpb.qty as qty_det','fpb.satuan as satuan_det','fpb.hargajual as hargajual_det'
                                         ,'fpb.diskon_persen as dikson_persen_det','fpb.diskon_rp as diskon_rp_det','fpb.subtotal as subtotal_det'
                                         ,'fpb.total as total_det','fpb.total_diskon as total_diskon_det','fpb.keterangan as keterangan_det'                                       
                                         ,'s.nama as nama_sales','u.name as nama_pembuat'
