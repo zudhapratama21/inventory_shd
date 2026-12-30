@@ -1,7 +1,7 @@
 <div class="card-body">
     <div class="form-group">
         <label>Merk *:</label>
-        <select class="form-control select2" id="merk" name="merk_id" required>
+        <select class="form-control select2" id="merk" name="merk_id">
             <option value="">Pilih Merk</option>
             @foreach ($merks as $mrk)
                 @if ($product->merk_id == $mrk->id)
