@@ -161,8 +161,7 @@ class HomeController extends Controller
     {
         $results = DB::table('faktur_penjualans as fp')
             ->join('faktur_penjualan_details as fdp', 'fdp.faktur_penjualan_id', '=', 'fp.id')
-            ->join('products as p', 'fdp.product_id', '=', 'p.id')            
-            ->join('suppliers as s', 's.id', '=', 'm.supplier_id')
+            ->join('products as p', 'fdp.product_id', '=', 'p.id')                        
             ->where('fp.deleted_at', '=', null)
             ->orderBy('fp.tanggal');
 
