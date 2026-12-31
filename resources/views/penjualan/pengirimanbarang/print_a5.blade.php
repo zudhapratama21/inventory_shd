@@ -172,9 +172,9 @@
                     @foreach ($listExp as $item)
                         <?php
                            if ($item->pengirimandetail->beda_satuan == 'on') {
-                              $qty = $item->qty/$item->pengirimandetail->qty_konversi;
+                              $qty = $item->qty/$item->pengirimandetail->qty_konversi * -1;
                            } else {
-                                $qty = $item->qty;
+                                $qty = $item->qty * -1;
                            }
                            
                         ?>
