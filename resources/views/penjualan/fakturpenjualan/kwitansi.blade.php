@@ -84,8 +84,8 @@
                         </tr>
                     </table>
                 </div>
-                <div style="margin-bottom: 60px">
-                    <table width="100%" style="margin-top:10px;margin-bottom:50px;">
+                <div style="height: 60px">
+                    <table width="100%" style="margin-top:10px;">
                         <tr style="vertical-align: top">
                             <td width="30%" style="border: 1px double white">
                                 <h3 style="font-weight: normal;">Untuk Pembayaran</h3>
@@ -101,15 +101,15 @@
                 </div>
                 <br><br><br>
                 <div>
-                    <table width="100%" style="font-size:90%">
+                    <table width="100%" style="font-size:90% ; margin-top:50px">
                         <tr>
                             <td width="50%" style="border:1px white">
                                 <table width="100%" style="border-top:1px solid black;border-bottom:1px solid black">
                                     <tr>
-                                        <td width="45%" style="font-size:90%;border:1px white">
+                                        <td width="30%" style="font-size:90%;border:1px white">
                                             <h2> Terbilang : </h2>
                                         </td>
-                                        <td width="55%" style="text-align: left;border:1px white">
+                                        <td width="70%" style="text-align: left;border:1px white">
                                             <h1>Rp. {{ number_format($grandtotal, 0, ',', '.') }}</h1>
                                         </td>
                                     </tr>
