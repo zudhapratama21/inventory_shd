@@ -17,29 +17,31 @@
                                 <input type="text" readonly="readonly" disabled="disabled"
                                     class="form-control form-control-solid" name="nama_product" id="nama_product"
                                     value="{{ $item['nama_product'] }}" />
-                                <input type="hidden" id="product_id" name="product_id" value="{{ $item['product_id'] }}" /`>
+                                <input type="hidden" id="product_id" name="product_id"
+                                    value="{{ $item['product_id'] }}" /`>
                             </div>
                         </div>
                         <div class="form-group row">
                             <label class="col-lg-2 col-form-label">Qty</label>
                             <div class="col-lg-2">
                                 <input type="number" class="form-control" id="qty" name="qty"
-                                    value="{{ $item['qty_sisa'] }}"                                   
-                                    />
+                                    value="{{ $item['qty_sisa'] }}" />
                             </div>
                         </div>
                         <div class="form-group row">
                             <label class="col-lg-2 col-form-label">Satuan </label>
                             <div class="col-lg-10">
-                                <input type="text" class="form-control form-control-solid text-left" readonly="readonly"
-                                    id="satuan" name="satuan" value="@if ($item['beda_satuan'] == 'on') {{ $item['satuan_konversi'] }} @else {{ $item['satuan'] }} @endif " />
+                                <input type="text" class="form-control form-control-solid text-left"
+                                    readonly="readonly" id="satuan" name="satuan"
+                                    value="@if ($item['beda_satuan'] == 'on') {{ $item['satuan_konversi'] }} @else {{ $item['satuan'] }} @endif " />
                             </div>
                         </div>
                         <div class="form-group row">
                             <label class="col-lg-2 col-form-label">Harga</label>
                             <div class="col-lg-10">
                                 <input type="text" class="form-control" id="hargajual" name="hargajual"
-                                    value="{{ $item['hargajual'] }}" />
+                                    value="{{ number_format($item['hargajual'], 0, ',', '.') }}"
+                                    oninput="formatHarga(this)" />
                             </div>
                         </div>
 
@@ -65,7 +67,7 @@
                                 <input type="text" class="form-control" id="diskon_rp" name="diskon_rp"
                                     value="{{ $item['diskon_rp'] }}" />
                             </div>
-                        </div>                                            
+                        </div>
 
                         <div class="form-group row">
                             <label class="col-lg-2 col-form-label">Keterangan</label>
@@ -73,13 +75,14 @@
                                 <input type="text" class="form-control" id="keterangan" name="keterangan"
                                     value="{{ $item['keterangan'] }}" />
                             </div>
-                        </div>                    
+                        </div>
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="button" onclick="updatesj({{ $item['qty_sisa'] }})" class="btn btn-primary">Save changes</button>
+                <button type="button" onclick="updatesj({{ $item['qty_sisa'] }})" class="btn btn-primary">Save
+                    changes</button>
             </div>
         </div>
     </div>

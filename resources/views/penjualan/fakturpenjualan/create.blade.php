@@ -319,7 +319,7 @@
                 var product_id = document.getElementById('product_id').value;
                 var qty = document.getElementById('qty').value;
                 var satuan = document.getElementById('satuan').value;
-                var hargajual = document.getElementById('hargajual').value;
+                var hargajual = document.getElementById('hargajual').value.replace(/\./g, '');
                 var ppn = document.getElementById('ppn').value;
                 var diskon_persen = document.getElementById('diskon_persen').value;
                 var diskon_rp = document.getElementById('diskon_rp').value;
@@ -331,7 +331,7 @@
                         message: 'Qty tidak boleh lebih besar dari Qty Sisa SJ',
                         position: 'topRight',
                     });
-                    return;                    
+                    return;
                 }
 
                 $.ajax({
@@ -511,7 +511,7 @@
                 var nama = document.getElementById('nama').value;
                 var qty = document.getElementById('qty').value;
                 var satuan = document.getElementById('satuan').value;
-                var hargajual = document.getElementById('hargajual').value;
+                var hargajual = document.getElementById('hargajual').value.replace(/\./g, '');
                 var ppn = document.getElementById('ppn').value;
                 var diskon_persen = document.getElementById('diskon_persen').value;
                 var diskon_rp = document.getElementById('diskon_rp').value;
@@ -691,7 +691,7 @@
                             window.location.href = "{{ route('fakturpenjualan.index') }}";
                         }, 1000); // kasih delay biar toast sempat muncul
 
-                    },                   
+                    },
                     error: function(xhr) {
                         const response = JSON.parse(xhr.responseText);
                         if (xhr.status === 500 || xhr.status === 422) {
@@ -758,6 +758,14 @@
                         KTApp.unblock();
                     }
                 });
+            }
+
+            function formatHarga(input) {
+                // Ambil angka saja
+                let angka = input.value.replace(/[^0-9]/g, '');
+
+                // Format dengan pemisah ribuan
+                input.value = angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
             }
         </script>
     @endpush

@@ -350,7 +350,7 @@
                 var product_id = document.getElementById('product_id').value;
                 var qty = document.getElementById('qty').value;
                 var satuan = document.getElementById('satuan').value;
-                var hargabeli = document.getElementById('hargabeli').value;
+                var hargabeli = document.getElementById('hargabeli').value.replace(/\./g, '');
                 var diskon_persen = document.getElementById('diskon_persen').value;
                 var diskon_rp = document.getElementById('diskon_rp').value;
                 var keterangan = document.getElementById('keterangan').value;
@@ -428,7 +428,7 @@
                 var product_id = document.getElementById('product_id').value;
                 var qty = document.getElementById('qty').value;
                 var satuan = document.getElementById('satuan').value;
-                var hargabeli = document.getElementById('hargabeli').value;
+                var hargabeli = document.getElementById('hargabeli').value.replace(/\./g, '');
                 var diskon_persen = document.getElementById('diskon_persen').value;
                 var diskon_rp = document.getElementById('diskon_rp').value;
                 var keterangan = document.getElementById('keterangan').value;
@@ -699,6 +699,14 @@
                         KTApp.unblock();
                     }
                 });
+            }
+
+            function formatHarga(input) {
+                // Ambil angka saja
+                let angka = input.value.replace(/[^0-9]/g, '');
+
+                // Format dengan pemisah ribuan
+                input.value = angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
             }
         </script>
     @endpush

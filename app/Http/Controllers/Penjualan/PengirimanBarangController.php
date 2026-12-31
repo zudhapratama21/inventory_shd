@@ -413,7 +413,6 @@ class PengirimanBarangController extends Controller
     }
 
 
-
     public function inputtempsj(Request $request)
     {
 
@@ -735,13 +734,13 @@ class PengirimanBarangController extends Controller
                 'qty' => $stokbaru
             ]);
 
-
             //insert detail
             StokExpDetail::create([
                 'tanggal' => $stok->tanggal,
                 'stok_exp_id' => $stok->id,
                 'product_id' => $pengirimandet->product_id,
                 'qty' => $qty * -1,
+                'qty_sisa' => $qty,
                 'id_sj' => $pengirimandet->pengiriman_barang_id,
                 'id_sj_detail' => $pengirimandet->id,
                 'harga_beli' => $stok->harga_beli,

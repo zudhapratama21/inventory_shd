@@ -163,9 +163,9 @@
                     <th width="6%">Kuantum</th>
                     <th width="8%">Kode Item</th>
                     <th width="30%">Nama Barang</th>
-                    <th width="12%">EXP</th>
-                    <th width="10%">SN / LOT</th>
-                    <th width="12%">Harga</th>
+                    <th width="10%">EXP</th>
+                    <th width="11%">SN / LOT</th>
+                    <th width="13%">Harga</th>
                     <th width="9%">Disc</th>
                     <th width="13%">Jumlah</th>
                 </tr>
@@ -186,97 +186,110 @@
                     $qty = 0;
                     ?>
                     @if ($item->pengirimanbarang_id != null)
-                        
-                            @foreach ($item->fakturpenjualanexpired as $exp)
+                        @foreach ($item->fakturpenjualanexpired as $exp)
+                            {{ $no++ }}
+                            @if ($item->products->no_ijinedar)
                                 {{ $no++ }}
-                                @if ($item->products->no_ijinedar)
-                                    {{ $no++ }}
-                                @endif
-                                
-                                <?php
-                                    if ($item->beda_satuan == 'on') {
-                                        $qty = $exp->qty / $item->qty_konversi;
-                                    } else {
-                                        $qty = $exp->qty;
-                                    }
-                                ?>
+                            @endif
 
-                                <tr style="font-size: 12px;">
-                                    <td class="text-center item-group">{{ $qty }} {{ $item->satuan }}</td>
-                                    <td class="item-group text-center">{{ $item->products->kode_item }}</td>
-                                    <td class="item-group" style="font-size: 12px;">
-                                        {{ $merks }} {{ $item->products->nama }}
-                                        @if ($item->products->no_ijinedar)
-                                            <br>{{ $item->products->no_ijinedar }}
-                                        @endif
-                                    </td>
-                                    <td class="text-center item-group">
-                                        @if ($item->products->status_exp == 1)
-                                            {{ \Carbon\Carbon::parse($exp->tanggal)->format('F Y') }}
-                                        @else
-                                            <span>-</span>
-                                        @endif
+                            <?php
+                            if ($item->beda_satuan == 'on') {
+                                $qty = $exp->qty / $item->qty_konversi;
+                            } else {
+                                $qty = $exp->qty;
+                            }
+                            ?>
 
-                                    </td>
-                                    <td class="text-center item-group">{{ $exp->lot }}</td>
-                                    <td class="item-group">
-                                        <span style="float:left">Rp.</span>
-                                        <span style="float:right">
-                                            {{ number_format($item->hargajual, 0, ',', '.') }}
-                                        </span>
-                                    </td>
-                                    <td class="text-center item-group">
-                                        {{ number_format($item->diskon_persen, 0, ',', '.') }}%
-                                    </td>
+                            <tr style="font-size: 12px;">
+                                <td class="text-center item-group">{{ $qty }}
+                                    @if ($item->beda_satuan == 'on')
+                                        {{ $item->satuan_konversi }}
+                                    @else
+                                        {{ $item->satuan }}
+                                </td>
+                        @endif
+                        </td>
+                        <td class="item-group text-center">{{ $item->products->kode_item }}</td>
+                        <td class="item-group" style="font-size: 12px;">
+                            {{ $merks }} {{ $item->products->nama }}
+                            @if ($item->products->no_ijinedar)
+                                <br>{{ $item->products->no_ijinedar }}
+                            @endif
+                        </td>
+                        <td class="text-center item-group">
+                            @if ($item->products->status_exp == 1)
+                                {{ \Carbon\Carbon::parse($exp->tanggal)->format('M-y') }}
+                            @else
+                                <span>-</span>
+                            @endif
 
-                                    <td class="item-group">
-                                        <table width="100%" class="no-border">
-                                            <tr>
-                                                <td style="width: 30%" class="text-left">Rp.</td>
-                                                <td style="width: 50%" class="text-right">
-                                                    {{ number_format($item->hargajual * $qty, 0, ',', '.') }}
-                                                </td>
-                                            </tr>
-                                        </table>
+                        </td>
+                        <td class="text-center item-group">{{ $exp->lot }}</td>
+                        <td class="item-group">
+                            <span style="float:left">Rp.</span>
+                            <span style="float:right">
+                                {{ number_format($item->hargajual, 0, ',', '.') }}
+                            </span>
+                        </td>
+                        <td class="text-center item-group">
+                            {{ number_format($item->diskon_persen, 0, ',', '.') }}%
+                        </td>
+
+                        <td class="item-group">
+                            <table width="100%" class="no-border">
+                                <tr>
+                                    <td style="width: 30%" class="text-left">Rp.</td>
+                                    <td style="width: 50%" class="text-right">
+                                        {{ number_format($item->hargajual * $qty, 0, ',', '.') }}
                                     </td>
                                 </tr>
-                            @endforeach                       
-                    @else
+                            </table>
+                        </td>
+                        </tr>
+                    @endforeach
+                @else
+                    {{ $no++ }}
+                    @if ($item->products->no_ijinedar)
                         {{ $no++ }}
-                        @if ($item->products->no_ijinedar)
-                            {{ $no++ }}
-                        @endif
-                        <tr style="font-size: 12px;">
-                            <td class="text-center item-group">{{ $item->qty }} {{ $item->satuan }}</td>
-                            <td class="text-center item-group">{{ $item->products->kode_item }}</td>
-                            <td class="item-group">
-                                {{ $merks }} {{ $item->products->nama }}
-                                @if ($item->products->no_ijinedar)
-                                    <br>{{ $item->products->no_ijinedar }}
-                                @endif
-                            </td>
-                            <td class="text-center item-group">-</td>
-                            <td class="text-center item-group">-</td>
-                            <td class="item-group">
-                                <span style="float:left">Rp.</span>
-                                <span style="float:right">
-                                    {{ number_format($item->hargajual, 0, ',', '.') }}
-                                </span>
-                            </td>
-                            <td class="text-center item-group"> {{ number_format($item->diskon_persen, 0, ',', '.') }}%
-                            </td>
-                            <td class="item-group">
-                                <table width="100%" class="no-border">
-                                    <tr>
-                                        <td style="width: 30%" class="text-left">Rp.</td>
-                                        <td style="width: 50%" class="text-right">
-                                            {{ number_format($item->hargajual * $item->qty, 0, ',', '.') }}
-                                        </td>
-                                    </tr>
-                                </table>
+                    @endif
+                    <tr style="font-size: 12px;">
+                        <td class="text-center item-group">{{ $item->qty }}
+                            @if ($item->beda_satuan == 'on')
+                                {{ $item->satuan_konversi }}
+                            @else
+                                {{ $item->satuan }}
+                        </td>
+                @endif
+
+                <td class="text-center item-group">{{ $item->products->kode_item }}</td>
+                <td class="item-group">
+                    {{ $merks }} {{ $item->products->nama }}
+                    @if ($item->products->no_ijinedar)
+                        <br>{{ $item->products->no_ijinedar }}
+                    @endif
+                </td>
+                <td class="text-center item-group">-</td>
+                <td class="text-center item-group">-</td>
+                <td class="item-group">
+                    <span style="float:left">Rp.</span>
+                    <span style="float:right">
+                        {{ number_format($item->hargajual, 0, ',', '.') }}
+                    </span>
+                </td>
+                <td class="text-center item-group"> {{ number_format($item->diskon_persen, 0, ',', '.') }}%
+                </td>
+                <td class="item-group">
+                    <table width="100%" class="no-border">
+                        <tr>
+                            <td style="width: 30%" class="text-left">Rp.</td>
+                            <td style="width: 50%" class="text-right">
+                                {{ number_format($item->hargajual * $item->qty, 0, ',', '.') }}
                             </td>
                         </tr>
-                    @endif
+                    </table>
+                </td>
+                </tr>
+                @endif
                 @endforeach
 
 
@@ -426,7 +439,7 @@
             <tr>
                 <td>(___________________)</td>
                 <td>
-                    <b><u>Febrian Nurrohman</u></b> <br> 
+                    <b><u>Febrian Nurrohman</u></b> <br>
                     SIP. NR51712601020533
                 </td>
                 <td>

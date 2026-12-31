@@ -27,7 +27,7 @@
 </head>
 
 <body style="font-family: sans-serif; ">
-    <table class="tabel" width="100%" style="font-size:90%;margin-top:2px;">
+    <table class="tabel" width="100%" style="margin-top:2px;">
         <tr>
             <td width="15%" style="text-align:center; vertical-align:middle; overflow:hidden;">
 
@@ -39,7 +39,7 @@
                     ">
 
             </td>
-            <td width="70%" style="padding-left:10px;border: 1px double white" >
+            <td width="70%" style="padding-left:10px;border: 1px double white ; font-size:16px" >
 
                 <div>
                     <table style="margin-top:5px;">
@@ -100,8 +100,8 @@
                     </table>
                 </div>
                 <br><br><br>
-                <div style="margin-top: 15px">
-                    <table width="100%">
+                <div>
+                    <table width="100%" style="font-size:90%">
                         <tr>
                             <td width="50%" style="border:1px white">
                                 <table width="100%" style="border-top:1px solid black;border-bottom:1px solid black">

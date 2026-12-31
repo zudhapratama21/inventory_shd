@@ -44,8 +44,7 @@
                         <div class="form-group row">
                             <label class="col-lg-2 col-form-label">Harga</label>
                             <div class="col-lg-10">
-                                <input type="text" class="form-control" id="hargajual" name="hargajual"
-                                    value="{{ $product->hargajual }}" />
+                              <input type="text" class="form-control" id="hargajual" name="hargajual" value="0" oninput="formatHarga(this)" />
                             </div>
                         </div>
 

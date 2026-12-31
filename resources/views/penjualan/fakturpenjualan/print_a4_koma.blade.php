@@ -190,11 +190,11 @@
                     <th width="6%">Kuantum</th>
                     <th width="7%">Kode</th>
                     <th width="34%">Nama Barang</th>
-                    <th width="10%">EXP</th>
+                    <th width="8%">EXP</th>
                     <th width="12%">SN / LOT</th>
-                    <th width="10%">Harga</th>
+                    <th width="13%">Harga</th>
                     <td width="5%"><b>Disc</b></td>
-                    <th width="14%">Jumlah</th>
+                    <th width="13%">Jumlah</th>
                 </tr>
             </thead>
 
@@ -229,7 +229,12 @@
                             ?>
 
                             <tr>
-                                <td class="text-center item-group">{{ $qty }} {{ $item->satuan }}</td>
+                                <td class="text-center item-group">{{ $qty }}
+                                    @if ($item->beda_satuan == 'on')
+                                        {{ $item->satuan_konversi }}
+                                    @else
+                                        {{ $item->satuan }}
+                                </td>
                                 <td class=" text-center  item-group">{{ $item->products->kode_item }}</td>
                                 <td class="item-group">
                                     {{ $merks }} {{ $item->products->nama }}
@@ -241,7 +246,7 @@
                                 </td>
                                 <td class="text-center item-group">
                                     @if ($item->products->status_exp == 1)
-                                        {{ \Carbon\Carbon::parse($exp->tanggal)->format('F Y') }}
+                                        {{ \Carbon\Carbon::parse($exp->tanggal)->format('M-y') }}
                                     @else
                                         <span>-</span>
                                     @endif
@@ -275,7 +280,12 @@
                     @else
                         {{ $no++ }}
                         <tr>
-                            <td class="text-center item-group">{{ $item->qty }} {{ $item->satuan }}</td>
+                            <td class="text-center item-group">{{ $item->qty }}
+                                @if ($item->beda_satuan == 'on')
+                                    {{ $item->satuan_konversi }}
+                                @else
+                                    {{ $item->satuan }}
+                            </td>
                             <td class="text-center  item-group">{{ $item->products->kode_item }}</td>
                             <td class="item-group">
                                 {{ $merks }} {{ $item->products->nama }}

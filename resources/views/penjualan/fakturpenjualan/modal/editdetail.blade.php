@@ -58,9 +58,10 @@
                         </div>
                         <div class="form-group row">
                             <label class="col-lg-2 col-form-label">Harga</label>
-                            <div class="col-lg-10">
-                                <input type="text" class="form-control" id="hargajual" name="hargajual"
-                                    value="{{ $fakturpenjualandet->hargajual }}" />
+                            <div class="col-lg-10">                                
+                                    <input type="text" class="form-control" id="hargajual" name="hargajual"
+                                    value="{{ number_format($fakturpenjualandet->hargajual, 0, ',', '.') }}"
+                                    oninput="formatHarga(this)" />
                             </div>
                         </div>
 

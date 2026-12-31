@@ -343,7 +343,7 @@
                 var product_id = document.getElementById('product_id').value;
                 var qty = document.getElementById('qty').value;
                 var satuan = document.getElementById('satuan').value;
-                var hargabeli = document.getElementById('hargabeli').value;
+                var hargabeli = document.getElementById('hargabeli').value.replace(/\./g, '');
                 var diskon_persen = document.getElementById('diskon_persen').value;
                 var diskon_rp = document.getElementById('diskon_rp').value;
                 var ongkir = document.getElementById('ongkir').value;
@@ -388,7 +388,11 @@
                     },
 
                     success: function(data) {
-                        console.log(data);
+                        iziToast.success({
+                            title: 'success',
+                            message: 'Data Barang Berhasil Ditambahkan',
+                            position: 'topRight',
+                        });
 
                         $('#setBarangModal').modal('hide');
                         hitungAll();
@@ -404,7 +408,7 @@
                 var product_id = document.getElementById('product_id').value;
                 var qty = document.getElementById('qty').value;
                 var satuan = document.getElementById('satuan').value;
-                var hargabeli = document.getElementById('hargabeli').value;
+                var hargabeli = document.getElementById('hargabeli').value.replace(/\./g, '');
                 var diskon_persen = document.getElementById('diskon_persen').value;
                 var diskon_rp = document.getElementById('diskon_rp').value;
                 var ongkir = document.getElementById('ongkir').value;
@@ -446,8 +450,12 @@
                     },
 
                     success: function(data) {
-                        console.log(data);
 
+                        iziToast.success({
+                            title: 'success',
+                            message: 'Data Barang Berhasil di Update',
+                            position: 'topRight',
+                        });
                         $('#setBarangModal').modal('hide');
                         hitungAll()
                     },
@@ -471,7 +479,7 @@
                     complete: function() {
                         KTApp.unblock();
                     },
-                    data: {                        
+                    data: {
                         "_token": "{{ csrf_token() }}"
                     },
 
@@ -551,7 +559,12 @@
                     },
 
                     success: function(data) {
-                        console.log(data);
+                        iziToast.success({
+                            title: 'success',
+                            message: 'Data Barang Berhasil Dihapus',
+                            position: 'topRight',
+                        });
+
                         $('#detailDeleteModal').modal('hide');
                         hitungAll();
                     },
@@ -559,7 +572,7 @@
                         console.log(data);
                     }
                 });
-            }          
+            }
 
             function hitungGrandTotal() {
                 $.ajax({
@@ -579,13 +592,13 @@
                         "_token": "{{ csrf_token() }}"
                     },
                     success: function(res) {
-                        let data = res.data;                        
+                        let data = res.data;
                         $('#subtotal').val(formatRupiah(data.subtotal));
                         $('#diskon').val(formatRupiah(data.total_diskon));
                         $('#ppnheader').val(formatRupiah(data.ppn));
                         $('#grandtotal').val(formatRupiah(data.grandtotal));
-                        $('#total').val(formatRupiah(data.total));                        
-                        $('#ongkirheader').val(formatRupiah(data.ongkir));                        
+                        $('#total').val(formatRupiah(data.total));
+                        $('#ongkirheader').val(formatRupiah(data.ongkir));
 
                     },
                     error: function(data) {
@@ -594,14 +607,14 @@
                 });
             }
 
-             function formatRupiah(angka) {
+            function formatRupiah(angka) {
                 return new Intl.NumberFormat('id-ID', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }).format(angka);
             }
 
-            function hitungAll() {               
+            function hitungAll() {
                 hitungGrandTotal();
                 loadTempPO();
             }
@@ -659,6 +672,14 @@
                         KTApp.unblock();
                     }
                 });
+            }
+
+            function formatHarga(input) {
+                // Ambil angka saja
+                let angka = input.value.replace(/[^0-9]/g, '');
+
+                // Format dengan pemisah ribuan
+                input.value = angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
             }
         </script>
     @endpush

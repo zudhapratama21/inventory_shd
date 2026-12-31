@@ -170,8 +170,16 @@
                 </thead>
                 <tbody>
                     @foreach ($listExp as $item)
+                        <?php
+                           if ($item->pengirimandetail->beda_satuan == 'on') {
+                              $qty = $item->qty/$item->pengirimandetail->qty_konversi
+                           } else {
+                                $qty = $item->qty
+                           }
+                           
+                        ?>
                         <tr>
-                            <td class="text-center item-group">{{ $item->qty * -1 }} @if ($item->pengirimandetail->beda_satuan == 'on')
+                            <td class="text-center item-group">{{ $qty}} @if ($item->pengirimandetail->beda_satuan == 'on')
                                     {{ strtolower($item->pengirimandetail->satuan_konversi) }}
                                 @else
                                     {{ strtolower($item->pengirimandetail->satuan) }}
@@ -184,7 +192,7 @@
                                 @if ($item->products->status_exp == 0)
                                     <span>-</span>
                                 @else
-                                    {{ \Carbon\Carbon::parse($item->stockExp->exp_date)->format('M-Y') }}
+                                    {{ \Carbon\Carbon::parse($item->stockExp->exp_date)->format('M-y') }}
                                 @endif
 
                             </td>

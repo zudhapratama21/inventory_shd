@@ -90,7 +90,8 @@
                                         <label class="col-lg-2 col-form-label">Harga</label>
                                         <div class="col-lg-10">
                                             <input type="text" class="form-control" id="hargabeli" name="hargabeli"
-                                                value="{{ $product->hargabeli }}" />
+                                                value="{{ number_format($product->hargabeli, 0, ',', '.') }}"
+                                                oninput="formatHarga(this)" />
                                         </div>
                                     </div>
 
@@ -227,7 +228,8 @@
                                     <label class="col-lg-2 col-form-label">Harga</label>
                                     <div class="col-lg-10">
                                         <input type="text" class="form-control" id="hargabeli" name="hargabeli"
-                                            value="{{ $item->hargabeli }}" />
+                                            value="{{ number_format($item->hargabeli, 0, ',', '.') }}"
+                                            oninput="formatHarga(this)" />
                                     </div>
                                 </div>
                                 <div class="form-group row">
@@ -265,10 +267,11 @@
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-light-primary font-weight-bold"
-                            data-dismiss="modal">Close</button>
                         <button type="button" onclick="javascript:updateItem();"
                             class="btn btn-success mr-2">Update</button>
+                        <button type="button" class="btn btn-light-primary font-weight-bold"
+                            data-dismiss="modal">Close</button>
+
 
                     </div>
                 </div>

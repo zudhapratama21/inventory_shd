@@ -81,9 +81,9 @@
                                     <thead class="datatable-head">
                                         <tr>
                                             <th>Kode</th>
-                                            {{-- <th>No. Penerimaan</th>
+                                            <th>No. Penerimaan</th>
                                             <th>Tanggal</th>                                            
-                                            <th>No Perusahaan</th> --}}
+                                            <th>No Perusahaan</th>
                                             <th>No Faktur Supplier</th>
                                             <th>Supplier</th>
                                             <th style="width: 15%">Action</th>
