@@ -665,7 +665,7 @@ class PengirimanBarangController extends Controller
 
     public function daftarProdukKirim(Request $request)
     {
-        $stok = StokExpDetail::with(['stockExp', 'products'])->where('id_sj_detail', $request->pengirimandet);
+        $stok = StokExpDetail::with(['stockExp', 'products','pengirimandetail'])->where('id_sj_detail', $request->pengirimandet);
         return Datatables::of($stok)
             ->addIndexColumn()
             ->editColumn('tanggal', function ($pb) {
@@ -679,7 +679,8 @@ class PengirimanBarangController extends Controller
             })            
             ->addColumn('action', function ($pb) {
                 $id = $pb->id;
-                return view('penjualan.pengirimanbarang.partial.actionbarang', compact('id'));
+                $status = $pb->pengirimandetail->status_sj_id;
+                return view('penjualan.pengirimanbarang.partial.actionbarang', compact('id','status'));
             })
             ->make(true);
     }

@@ -56,14 +56,14 @@
         }
 
         .title {
-            font-size: 20px;
-            font-weight: bold;
+            font-size: 15px;
+            /* font-weight: bold; */
             text-align: center;
         }
 
         .subtitle {
             text-align: center;
-            font-size: 16px;
+            font-size: 14px;
         }
 
         .capt {
@@ -114,7 +114,7 @@
     <div class="page-frame">
         <!-- HEADER -->
         <div class="title">FAKTUR PENJUALAN</div>
-        <div class="subtitle text-bold">PT. SYAHID HUSADA DEWATA</div>
+        <div class="subtitle">PT. SYAHID HUSADA DEWATA</div>
         <div class="capt">Jl. Padang Indah II No. 16 Denpasar</div>
         <div class="capt">NPWP : 002.152.666.0.901.000</div>
         <div class="capt">Phone/Fax : (0361) 420997 / 085971680666</div>
@@ -133,7 +133,7 @@
         </table>
 
         <!-- DATA PEMBELI -->
-        <table class="no-border">
+        <table class="no-border" style="font-size:13px">
             <tr>
                 <td width="15%"><b>Pembeli BKP</b></td>
                 <td width="2%">:</td>
@@ -161,13 +161,13 @@
             <thead style="font-size: 11px">
                 <tr class="text-center text-bold">
                     <th width="6%">Kuantum</th>
-                    <th width="8%">Kode Item</th>
-                    <th width="30%">Nama Barang</th>
+                    <th width="9%" style="font-size:10px">Kode Item</th>
+                    <th width="29%">Nama Barang</th>
                     <th width="10%">EXP</th>
-                    <th width="11%">SN / LOT</th>
+                    <th width="10%">SN / LOT</th>
                     <th width="13%">Harga</th>
                     <th width="9%">Disc</th>
-                    <th width="13%">Jumlah</th>
+                    <th width="14%">Jumlah</th>
                 </tr>
             </thead>
             <tbody style="font-size: 11px">
@@ -226,10 +226,14 @@
                         </td>
                         <td class="text-center item-group">{{ $exp->lot }}</td>
                         <td class="item-group">
-                            <span style="float:left">Rp.</span>
-                            <span style="float:right">
-                                {{ number_format($item->hargajual, 0, ',', '.') }}
-                            </span>
+                            <table width="100%" class="no-border">
+                                <tr>
+                                    <td style="width: 30%" class="text-left">Rp.</td>
+                                    <td style="width: 50%" class="text-right">
+                                        {{ number_format($item->hargajual, 0, ',', '.') }}
+                                    </td>
+                                </tr>
+                            </table>
                         </td>
                         <td class="text-center item-group">
                             {{ number_format($item->diskon_persen, 0, ',', '.') }}%

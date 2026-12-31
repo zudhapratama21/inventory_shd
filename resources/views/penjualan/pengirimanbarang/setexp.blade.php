@@ -75,7 +75,7 @@
                                                 <th>Status</th>
                                                 <td>: </td>
                                                 <td>
-                                                    @if ($pengirimandet->products->status_exp  ==  1)
+                                                    @if ($pengirimandet->products->status_exp == 1)
                                                         <span class="label label-success label-inline">Expired</span>
                                                     @else
                                                         <span class="label label-warning label-inline">Not Expired</span>
@@ -388,48 +388,59 @@
                 ]);
         }
 
-        function hapusbarang(id) {
-            Swal.fire({
-                icon: "question",
-                title: "Mau menghapus data ini ?",
-                showCancelButton: true,
-                confirmButtonText: "Save",
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        type: 'POST',
-                        url: '{{ route('pengirimanbarang.hapusbarang') }}',
-                        dataType: 'html',
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        beforeSend: function() {
-                            KTApp.blockPage();
-                        },
-                        data: {
-                            "id": id,
-                            "status": status,
-                            "pengirimandet": pengirimandet,
-                            "_token": "{{ csrf_token() }}"
-                        },
-                        success: function(data) {
-                            iziToast.success({
-                                title: 'Success',
-                                message: 'Data Berhasil Dihapus',
-                                position: 'topRight',
-                            });
-                            $('.yajra-datatable-dataproduk').DataTable().ajax.reload(null, false);
-                            $('.yajra-datatable-dataprodukirim').DataTable().ajax.reload(null, false);
-                        },
-                        error: function(data) {
-                            console.log(data);
-                        },
-                        complete: function() {
-                            KTApp.unblock();
-                        }
-                    });
-                }
-            });
+        function hapusbarang(id, status) {
+
+            if (status < 3) {
+                Swal.fire({
+                    icon: "question",
+                    title: "Mau menghapus data ini ?",
+                    showCancelButton: true,
+                    confirmButtonText: "Save",
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: '{{ route('pengirimanbarang.hapusbarang') }}',
+                            dataType: 'html',
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            beforeSend: function() {
+                                KTApp.blockPage();
+                            },
+                            data: {
+                                "id": id,
+                                "status": status,
+                                "pengirimandet": pengirimandet,
+                                "_token": "{{ csrf_token() }}"
+                            },
+                            success: function(data) {
+                                iziToast.success({
+                                    title: 'Success',
+                                    message: 'Data Berhasil Dihapus',
+                                    position: 'topRight',
+                                });
+                                $('.yajra-datatable-dataproduk').DataTable().ajax.reload(null, false);
+                                $('.yajra-datatable-dataprodukirim').DataTable().ajax.reload(null,
+                                    false);
+                            },
+                            error: function(data) {
+                                console.log(data);
+                            },
+                            complete: function() {
+                                KTApp.unblock();
+                            }
+                        });
+                    }
+                });
+            } else {
+                iziToast.error({
+                    title: 'error',
+                    message: 'Data tidak bisa dihapus , harus hapus di faktur penjualan dahulu',
+                    position: 'topRight',
+                });
+            }
+
         }
 
         function htmlDecode(data) {
