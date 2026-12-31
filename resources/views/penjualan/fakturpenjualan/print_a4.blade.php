@@ -122,12 +122,12 @@
         <!-- INFO FAKTUR -->
         <table class="mt-8 bordertop">
             <tr>
-                <td width="42%">No. Faktur : <b>{{ $fakturpenjualan->no_perusahaan }}</b></td>
+                <td width="42%">No. Faktur :{{ $fakturpenjualan->no_perusahaan }}</td>
                 <td width="30%" style="border-left: none">Tanggal :
-                    <b>{{ \Carbon\Carbon::parse($fakturpenjualan->tanggal)->format('d/m/Y') }}</b>
+                    {{ \Carbon\Carbon::parse($fakturpenjualan->tanggal)->format('d/m/Y') }}
                 </td>
                 <td width="28%" class="text-right">Jatuh Tempo :
-                    <b>{{ \Carbon\Carbon::parse($fakturpenjualan->jatuh_tempo)->format('d/m/Y') }}</b>
+                    {{ \Carbon\Carbon::parse($fakturpenjualan->jatuh_tempo)->format('d/m/Y') }}
                 </td>
             </tr>
         </table>
